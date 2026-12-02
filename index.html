@@ -1,0 +1,2818 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="sapphire">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AETHER OCEAN • Kho Tàng Âm Nhạc 3D Của Nguyễn Đình Vũ</title>
+
+  <!-- 5-Font Curated Vietnamese Editorial Typography: Space Grotesk + Cormorant Garamond + Newsreader + Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&family=JetBrains+Mono:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,600;1,6..72,700&family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS & Three.js r128 (Strictly for organic GLSL Liquid Water Caustics Shader — ZERO geometric wireframes) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    /* ==========================================================================
+       1. AETHER OCEAN ULTRA-3D DESIGN SYSTEM — 5-FONT EDITORIAL & LUMINOUS INK
+       ========================================================================== */
+    :root {
+      --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-heading: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+      --font-display: 'Newsreader', Georgia, serif;
+      --font-poetic: 'Cormorant Garamond', 'Newsreader', Georgia, serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    /* WORLD 1: SAPPHIRE TWILIGHT (Deep Velvet Ocean & Pearl Luminous Ink) */
+    [data-theme="sapphire"] {
+      --bg-base: #041022;
+      --ocean-overlay: linear-gradient(160deg, rgba(4, 16, 36, 0.72) 0%, rgba(7, 30, 62, 0.56) 52%, rgba(3, 12, 28, 0.84) 100%);
+      --mesh-alpha: 0.36;
+      --glass-bg: rgba(8, 25, 52, 0.62);
+      --glass-bg-strong: rgba(7, 21, 44, 0.84);
+      --glass-border: rgba(165, 226, 255, 0.22);
+      --glass-border-strong: rgba(190, 238, 255, 0.38);
+      --glass-depth-shadow: 0 24px 60px -16px rgba(0, 5, 16, 0.78), 0 8px 22px -6px rgba(14, 165, 233, 0.22), inset 0 1.5px 0 rgba(255, 255, 255, 0.30), inset 0 -2px 0 rgba(0, 0, 0, 0.34);
+      --text-primary: #F8FCFF;
+      --text-secondary: #CBE5F8;
+      --text-muted: #8AB4D8;
+      --heading-glow: 0 4px 26px rgba(56, 189, 248, 0.22);
+      --accent-1: #38BDF8;
+      --accent-2: #60A5FA;
+      --accent-3: #2DD4BF;
+      --accent-gold: #FBBF24;
+      --accent-rose: #FB7185;
+      --surface-soft: rgba(148, 216, 255, 0.13);
+      --input-bg: rgba(4, 16, 36, 0.82);
+      --btn-grad: linear-gradient(135deg, #0284C7 0%, #2563EB 55%, #0D9488 100%);
+    }
+
+    /* WORLD 2: MALDIVES DAYLIGHT (Crisp Editorial Light Ocean Glass) */
+    [data-theme="maldives"] {
+      --bg-base: #EAF7FF;
+      --ocean-overlay: linear-gradient(160deg, rgba(235, 248, 255, 0.78) 0%, rgba(214, 242, 255, 0.66) 50%, rgba(242, 250, 255, 0.86) 100%);
+      --mesh-alpha: 0.20;
+      --glass-bg: rgba(255, 255, 255, 0.74);
+      --glass-bg-strong: rgba(255, 255, 255, 0.92);
+      --glass-border: rgba(14, 116, 174, 0.20);
+      --glass-border-strong: rgba(2, 132, 199, 0.34);
+      --glass-depth-shadow: 0 22px 54px -16px rgba(12, 74, 110, 0.18), 0 6px 18px -4px rgba(14, 165, 233, 0.12), inset 0 1.5px 0 rgba(255, 255, 255, 0.98), inset 0 -2px 0 rgba(2, 132, 199, 0.08);
+      --text-primary: #071E36;
+      --text-secondary: #1E4468;
+      --text-muted: #4C7194;
+      --heading-glow: 0 2px 14px rgba(2, 132, 199, 0.10);
+      --accent-1: #0284C7;
+      --accent-2: #1D4ED8;
+      --accent-3: #0D9488;
+      --accent-gold: #D97706;
+      --accent-rose: #E11D48;
+      --surface-soft: rgba(2, 132, 199, 0.10);
+      --input-bg: rgba(255, 255, 255, 0.95);
+      --btn-grad: linear-gradient(135deg, #0369A1 0%, #1D4ED8 55%, #0F766E 100%);
+    }
+
+    /* WORLD 3: HORIZON DUSK (Pastel Lavender-Blue Sunset Ocean) */
+    [data-theme="dusk"] {
+      --bg-base: #0E0B24;
+      --ocean-overlay: linear-gradient(160deg, rgba(16, 12, 42, 0.70) 0%, rgba(36, 22, 72, 0.56) 50%, rgba(12, 14, 38, 0.84) 100%);
+      --mesh-alpha: 0.40;
+      --glass-bg: rgba(24, 18, 56, 0.62);
+      --glass-bg-strong: rgba(20, 15, 48, 0.86);
+      --glass-border: rgba(196, 181, 253, 0.25);
+      --glass-border-strong: rgba(221, 214, 254, 0.42);
+      --glass-depth-shadow: 0 24px 62px -16px rgba(4, 2, 18, 0.80), 0 8px 22px -6px rgba(167, 139, 250, 0.24), inset 0 1.5px 0 rgba(255, 255, 255, 0.28), inset 0 -2px 0 rgba(0, 0, 0, 0.36);
+      --text-primary: #FAF8FF;
+      --text-secondary: #DDD6FE;
+      --text-muted: #A79BD6;
+      --heading-glow: 0 4px 26px rgba(167, 139, 250, 0.26);
+      --accent-1: #60A5FA;
+      --accent-2: #A78BFA;
+      --accent-3: #F472B6;
+      --accent-gold: #FCD34D;
+      --accent-rose: #FB7185;
+      --surface-soft: rgba(196, 181, 253, 0.14);
+      --input-bg: rgba(14, 11, 36, 0.84);
+      --btn-grad: linear-gradient(135deg, #2563EB 0%, #7C3AED 55%, #EC4899 100%);
+    }
+
+    /* WORLD 4: BIOLUMINESCENT BAY (Electric Cyan & Teal Night Glow) */
+    [data-theme="biolum"] {
+      --bg-base: #02141C;
+      --ocean-overlay: linear-gradient(160deg, rgba(2, 22, 30, 0.72) 0%, rgba(4, 42, 54, 0.54) 50%, rgba(2, 16, 24, 0.86) 100%);
+      --mesh-alpha: 0.38;
+      --glass-bg: rgba(4, 30, 42, 0.62);
+      --glass-bg-strong: rgba(4, 24, 35, 0.86);
+      --glass-border: rgba(94, 234, 212, 0.24);
+      --glass-border-strong: rgba(153, 246, 228, 0.40);
+      --glass-depth-shadow: 0 24px 62px -16px rgba(0, 8, 12, 0.82), 0 8px 24px -6px rgba(45, 212, 191, 0.24), inset 0 1.5px 0 rgba(255, 255, 255, 0.28), inset 0 -2px 0 rgba(0, 0, 0, 0.36);
+      --text-primary: #F2FFFD;
+      --text-secondary: #CCFBF1;
+      --text-muted: #7DC4BC;
+      --heading-glow: 0 4px 26px rgba(45, 212, 191, 0.26);
+      --accent-1: #2DD4BF;
+      --accent-2: #38BDF8;
+      --accent-3: #34D399;
+      --accent-gold: #FBBF24;
+      --accent-rose: #FB7185;
+      --surface-soft: rgba(94, 234, 212, 0.13);
+      --input-bg: rgba(2, 20, 28, 0.84);
+      --btn-grad: linear-gradient(135deg, #0D9488 0%, #0284C7 55%, #059669 100%);
+    }
+
+    /* WORLD 5: AQUA ABYSS (Pure Deep Marine Crystal) */
+    [data-theme="aqua"] {
+      --bg-base: #030A18;
+      --ocean-overlay: linear-gradient(160deg, rgba(3, 12, 28, 0.74) 0%, rgba(8, 28, 60, 0.58) 50%, rgba(2, 8, 20, 0.88) 100%);
+      --mesh-alpha: 0.38;
+      --glass-bg: rgba(7, 20, 44, 0.64);
+      --glass-bg-strong: rgba(6, 17, 38, 0.88);
+      --glass-border: rgba(147, 197, 253, 0.22);
+      --glass-border-strong: rgba(191, 219, 254, 0.38);
+      --glass-depth-shadow: 0 26px 64px -16px rgba(0, 4, 12, 0.84), 0 8px 24px -6px rgba(59, 130, 246, 0.24), inset 0 1.5px 0 rgba(255, 255, 255, 0.26), inset 0 -2px 0 rgba(0, 0, 0, 0.40);
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #8FA3BD;
+      --heading-glow: 0 4px 24px rgba(96, 165, 250, 0.24);
+      --accent-1: #60A5FA;
+      --accent-2: #38BDF8;
+      --accent-3: #818CF8;
+      --accent-gold: #FBBF24;
+      --accent-rose: #FB7185;
+      --surface-soft: rgba(147, 197, 253, 0.13);
+      --input-bg: rgba(3, 10, 24, 0.86);
+      --btn-grad: linear-gradient(135deg, #1D4ED8 0%, #0284C7 55%, #4F46E5 100%);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.5s ease, color 0.35s ease;
+    }
+
+    /* Multi-Font Editorial Hierarchy (Zero Clipped Vietnamese Diacritics!) */
+    .font-heading {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      text-shadow: var(--heading-glow);
+    }
+    .font-display {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-optical-sizing: auto;
+      letter-spacing: -0.02em;
+      line-height: 1.24;
+      text-shadow: var(--heading-glow);
+    }
+    .font-poetic {
+      font-family: var(--font-poetic);
+      font-style: italic;
+      font-weight: 700;
+      letter-spacing: 0.005em;
+    }
+    .font-mono-tech {
+      font-family: var(--font-mono);
+      letter-spacing: 0.03em;
+    }
+
+    /* Flawless Vietnamese Shimmer Heading (Generous padding so Â, Ế, Ộ NEVER clip!) */
+    .text-ocean-glow {
+      display: inline-block;
+      padding: 0.24em 0.24em 0.16em 0.06em;
+      margin: -0.24em -0.18em -0.16em -0.06em;
+      line-height: 1.26;
+      background: linear-gradient(112deg, #E8FAFF 0%, var(--accent-1) 28%, var(--accent-3) 56%, #FFFFFF 80%, var(--accent-2) 100%);
+      background-size: 230% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: none;
+      filter: drop-shadow(0 4px 18px rgba(56, 189, 248, 0.34));
+      animation: oceanShimmer 6.5s ease-in-out infinite;
+    }
+    [data-theme="maldives"] .text-ocean-glow {
+      background: linear-gradient(112deg, #0369A1 0%, #0F766E 36%, #1D4ED8 74%, #0284C7 100%);
+      background-size: 230% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(2, 132, 199, 0.20));
+    }
+    @keyframes oceanShimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    /* ==========================================================================
+       2. DYNAMIC 8-SCENE PINTEREST OCEAN CINEMA + GLSL LIQUID CAUSTICS + BOKEH
+       ========================================================================== */
+    .ocean-scene-layer {
+      position: fixed;
+      inset: -4%;
+      z-index: 0;
+      pointer-events: none;
+      background-size: cover;
+      background-position: center;
+      filter: blur(2px) saturate(134%);
+      opacity: 0;
+      transform: scale(1.06);
+      transition: opacity 2.2s ease-in-out, transform 0.65s ease-out;
+      animation: oceanKenBurns 24s ease-in-out infinite alternate;
+      will-change: opacity, transform;
+    }
+    .ocean-scene-layer.is-visible { opacity: 1; }
+    @keyframes oceanKenBurns {
+      0% { background-position: 46% 48%; filter: blur(1.8px) saturate(130%); }
+      50% { background-position: 54% 52%; filter: blur(2.6px) saturate(142%); }
+      100% { background-position: 48% 45%; filter: blur(2px) saturate(135%); }
+    }
+    .ocean-overlay-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: var(--ocean-overlay);
+      transition: background 0.7s ease;
+    }
+    #ambientAlbumMesh {
+      position: fixed;
+      inset: -14%;
+      z-index: 2;
+      pointer-events: none;
+      background-size: cover;
+      background-position: center;
+      filter: blur(115px) saturate(190%);
+      opacity: var(--mesh-alpha);
+      transform: scale(1.16);
+      transition: background-image 1.1s ease, opacity 0.6s ease;
+    }
+    #causticsGL {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      mix-blend-mode: screen;
+      opacity: 0.56;
+    }
+    [data-theme="maldives"] #causticsGL {
+      mix-blend-mode: soft-light;
+      opacity: 0.48;
+    }
+    #bokehCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    /* Main Content Layer above atmospheric canvases */
+    .app-layer {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+    }
+
+    /* ==========================================================================
+       3. DEEP 3D EXTRUDED LIQUID GLASS SURFACES & INTERACTIVE TILT
+       ========================================================================== */
+    .glass-3d {
+      background: var(--glass-bg);
+      backdrop-filter: blur(26px) saturate(175%);
+      -webkit-backdrop-filter: blur(26px) saturate(175%);
+      border: 1.5px solid var(--glass-border);
+      box-shadow: var(--glass-depth-shadow);
+      position: relative;
+      transition: transform 0.35s var(--ease-spring), border-color 0.3s ease, box-shadow 0.35s ease;
+    }
+    .glass-3d:hover {
+      border-color: var(--glass-border-strong);
+    }
+    .glass-3d-strong {
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(32px) saturate(190%);
+      -webkit-backdrop-filter: blur(32px) saturate(190%);
+      border: 1.5px solid var(--glass-border-strong);
+      box-shadow: var(--glass-depth-shadow);
+    }
+    .prism-rim { position: relative; }
+    .prism-rim::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.55), rgba(56,189,248,0.45), rgba(45,212,191,0.38), rgba(255,255,255,0.18));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Tactile Ocean Buttons */
+    .o-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.58rem 1.15rem;
+      border-radius: 9999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      border: 1.5px solid var(--glass-border-strong);
+      background: var(--glass-bg-strong);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.25s var(--ease-spring);
+      white-space: nowrap;
+      box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+    .o-btn:hover { transform: translateY(-2px); border-color: var(--accent-1); }
+    .o-btn:active { transform: scale(0.96); }
+    .o-btn-primary {
+      background: var(--btn-grad);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow: 0 14px 28px -8px rgba(2, 132, 199, 0.55), inset 0 1.5px 0 rgba(255, 255, 255, 0.35);
+    }
+    .o-btn-primary:hover {
+      filter: brightness(1.08);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    /* Navigation Workspace Layout */
+    .ocean-workspace {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 16px 16px 140px 16px;
+    }
+    @media (min-width: 1024px) {
+      .ocean-workspace {
+        padding: 20px 28px 132px 28px;
+      }
+    }
+
+    /* View Transitions */
+    .view-section { display: none; animation: viewEnter 0.45s var(--ease-expo); }
+    .view-section.active { display: block; }
+    @keyframes viewEnter {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 3D Coverflow Stage */
+    .coverflow-stage {
+      perspective: 1400px;
+      position: relative;
+      height: 310px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .cf-card {
+      position: absolute;
+      width: 220px;
+      height: 268px;
+      border-radius: 26px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.6s var(--ease-expo), opacity 0.5s ease, filter 0.5s ease;
+      box-shadow: 0 26px 56px -14px rgba(0, 6, 20, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+      border: 1.5px solid rgba(255, 255, 255, 0.32);
+      will-change: transform;
+    }
+    @media (min-width: 640px) {
+      .coverflow-stage { height: 340px; }
+      .cf-card { width: 256px; height: 300px; }
+    }
+
+    /* 3D Tilt Cards */
+    .tilt-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease-out, box-shadow 0.3s ease;
+    }
+
+    /* Equalizer Bars */
+    .eq-bars { display: inline-flex; align-items: flex-end; gap: 2.5px; height: 14px; }
+    .eq-bars span {
+      width: 3px;
+      border-radius: 99px;
+      background: var(--accent-1);
+      animation: eqBounce 0.85s ease-in-out infinite alternate;
+    }
+    .eq-bars span:nth-child(2) { animation-delay: 0.2s; background: var(--accent-3); }
+    .eq-bars span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes eqBounce {
+      0% { height: 3px; }
+      100% { height: 14px; }
+    }
+
+    /* Spinning Vinyl Disc */
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .vinyl-spin { animation: spinSlow 11s linear infinite; }
+    .vinyl-paused { animation-play-state: paused; }
+
+    /* Lyrics Line Highlight */
+    .lyric-line {
+      transition: all 0.38s var(--ease-spring);
+      opacity: 0.52;
+      transform: scale(0.985);
+    }
+    .lyric-line:hover { opacity: 0.86; }
+    .lyric-line.is-active {
+      opacity: 1;
+      transform: scale(1.015);
+      background: var(--surface-soft);
+      border-color: var(--glass-border-strong);
+      box-shadow: 0 12px 30px -12px rgba(56, 189, 248, 0.38);
+    }
+
+    /* Floating Glass Player Bar */
+    .player-dock {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      z-index: 120;
+      max-width: 1260px;
+      margin: 0 auto;
+    }
+
+    /* Dropzone highlight */
+    .drop-active {
+      border-color: var(--accent-1) !important;
+      background: rgba(56, 189, 248, 0.16) !important;
+      transform: scale(1.01);
+    }
+
+    /* Toast Notification */
+    #toastBox {
+      transform: translate(-50%, 140%);
+      opacity: 0;
+      transition: all 0.35s var(--ease-spring);
+      pointer-events: none;
+    }
+    #toastBox.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 210, 255, 0.25); border-radius: 99px; }
+  </style>
+</head>
+<body>
+  <!-- Baked Vault JSON (Auto-filled when Exporting Standalone index.html for GitHub Pages) -->
+  <script id="embedded-vault-data" type="application/json">null</script>
+
+  <!-- Hidden Multi-File CSV Input (Accepts all 8 Exportify CSVs at once) -->
+  <input id="csvMultiInput" type="file" accept=".csv,text/csv" multiple class="hidden" />
+
+  <!-- Layered Dynamic 8-Scene Ocean Cinema + GLSL Liquid Water Caustics + Soft Pearl Bokeh -->
+  <div id="oceanSceneA" class="ocean-scene-layer is-visible"></div>
+  <div id="oceanSceneB" class="ocean-scene-layer"></div>
+  <div class="ocean-overlay-layer"></div>
+  <div id="ambientAlbumMesh"></div>
+  <canvas id="causticsGL"></canvas>
+  <canvas id="bokehCanvas"></canvas>
+
+  <div class="app-layer">
+    <div class="ocean-workspace">
+      <!-- ====================================================================
+           FLOATING GLASS HEADER BAR
+           ==================================================================== -->
+      <header class="glass-3d prism-rim rounded-[26px] px-4 sm:px-6 py-3 mb-6 flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand Identity -->
+        <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('home')">
+          <div class="w-11 h-11 rounded-2xl flex items-center justify-center text-white font-heading text-xl shadow-lg" style="background: var(--btn-grad); border: 1.5px solid rgba(255,255,255,0.35);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-heading font-bold text-base sm:text-lg tracking-tight">AETHER OCEAN</span>
+              <span class="font-mono-tech text-[10px] font-extrabold px-2.5 py-0.5 rounded-full hidden sm:inline" style="background: var(--surface-soft); color: var(--accent-1);">ULTRA 3D EDITION</span>
+            </div>
+            <div class="text-xs font-semibold" style="color: var(--text-muted);">Kho Nhạc Chính Chủ • Nguyễn Đình Vũ</div>
+          </div>
+        </div>
+
+        <!-- Primary Navigation Pills -->
+        <nav class="flex items-center gap-1 p-1 rounded-full overflow-x-auto max-w-full" style="background: var(--surface-soft); border: 1px solid var(--glass-border);">
+          <button type="button" class="nav-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all" data-view="home" onclick="switchView('home')">Khám phá</button>
+          <button type="button" class="nav-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all" data-view="vault" onclick="switchView('vault')">Kho 8 Playlist</button>
+          <button type="button" class="nav-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all" data-view="lyrics" onclick="switchView('lyrics')">Lyrics Dịch</button>
+          <button type="button" class="nav-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all" data-view="arena" onclick="switchView('arena')">Đấu 1v1</button>
+          <button type="button" class="nav-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all" data-view="taste" onclick="switchView('taste')">Gu Nhạc 3D</button>
+        </nav>
+
+        <!-- Quick Utility Controls -->
+        <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+          <button id="spotlightBtn" onclick="openCmdPalette()" class="o-btn !px-3 !py-2 text-xs" type="button" title="Tìm nhanh trong kho nhạc (Ctrl+K)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span class="hidden xl:inline">Tìm nhanh</span>
+            <kbd class="font-mono-tech text-[10px] px-1.5 py-0.5 rounded hidden xl:inline" style="background: var(--surface-soft);">⌘K</kbd>
+          </button>
+
+          <button id="sceneCycleBtn" onclick="nextOceanScene(true)" class="o-btn !px-3 !py-2 text-xs" type="button" title="Đổi sang cảnh biển đẹp tiếp theo (tự động chuyển cảnh)">
+            <span id="sceneCycleLabel">🏝️ Cảnh biển 1/8</span>
+          </button>
+
+          <button id="seaSoundBtn" onclick="toggleOceanAmbience()" class="o-btn !px-3 !py-2 text-xs" type="button" title="Bật/tắt tiếng biển êm dịu hòa nền">
+            <span>🌊 Tiếng biển</span>
+          </button>
+
+          <button onclick="openImportModal()" class="o-btn o-btn-primary !px-3.5 !py-2 text-xs" type="button" title="Nạp 8 tệp Exportify CSV">
+            <span>📂 Nạp 8 CSV</span>
+          </button>
+
+          <button onclick="exportStandaloneGitHubHTML()" class="o-btn !px-3 !py-2 text-xs" type="button" title="Xuất 1 tệp index.html nhúng cứng 100% bài nhạc cho GitHub Pages">
+            <span>🚀 Xuất GitHub</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Ocean World Theme Strip -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-6 px-1">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="font-mono-tech text-[11px] font-extrabold uppercase tracking-wider mr-1" style="color: var(--text-muted);">KHÔNG GIAN BIỂN:</span>
+          <button type="button" class="th-dot px-3 py-1 rounded-full text-xs font-bold transition-all" data-th="sapphire" onclick="setTheme('sapphire')">Sapphire</button>
+          <button type="button" class="th-dot px-3 py-1 rounded-full text-xs font-bold transition-all" data-th="maldives" onclick="setTheme('maldives')">Biển Sáng</button>
+          <button type="button" class="th-dot px-3 py-1 rounded-full text-xs font-bold transition-all" data-th="dusk" onclick="setTheme('dusk')">Hoàng Hôn</button>
+          <button type="button" class="th-dot px-3 py-1 rounded-full text-xs font-bold transition-all" data-th="biolum" onclick="setTheme('biolum')">Phát Sáng</button>
+          <button type="button" class="th-dot px-3 py-1 rounded-full text-xs font-bold transition-all" data-th="aqua" onclick="setTheme('aqua')">Đáy Biển</button>
+        </div>
+        <div class="flex items-center gap-2 text-xs font-bold" style="color: var(--text-secondary);">
+          <span class="w-2 h-2 rounded-full animate-pulse" style="background: var(--accent-3);"></span>
+          <span id="globalVaultStatus">Đã khóa 8 Playlist Exportify • 0 bài ngoài lề</span>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           VIEW 1: HOME — 3D SPATIAL LANDING, 8-CSV DROP STRIP & COVERFLOW
+           ==================================================================== -->
+      <section id="view-home" class="view-section active space-y-7">
+        <!-- Hero Split Deck -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Left Editorial Hero -->
+          <div class="lg:col-span-7 glass-3d prism-rim rounded-[34px] p-6 sm:p-9 flex flex-col justify-between gap-6">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-5">
+                <span class="font-mono-tech text-[11px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full inline-flex items-center gap-2" style="background: var(--surface-soft); color: var(--accent-1); border: 1px solid var(--glass-border-strong);">
+                  <span class="w-2 h-2 rounded-full animate-pulse" style="background: var(--accent-1);"></span>
+                  PRIVATE SONIC VAULT • NO SPOTIFY ACCOUNT LINKS
+                </span>
+                <span class="font-mono-tech text-[11px] font-extrabold uppercase px-3 py-1 rounded-full" style="background: rgba(45, 212, 191, 0.14); color: var(--accent-3);">
+                  100% NHẠC CHÍNH CHỦ
+                </span>
+              </div>
+
+              <h1 class="font-heading text-4xl sm:text-5xl xl:text-[4.1rem] leading-[1.18] mb-5">
+                Đại Dương <span class="font-poetic text-[1.16em] text-ocean-glow">Âm Thanh Thật</span><br>
+                <span class="font-display font-bold">Của Nguyễn Đình Vũ.</span>
+              </h1>
+
+              <p class="text-sm sm:text-base md:text-[16.5px] leading-[1.8] font-medium max-w-2xl" style="color: var(--text-secondary);">
+                Không gian trưng bày trọn bộ <strong style="color: var(--text-primary);">8 danh sách phát Exportify chính chủ</strong> — nghiêm cấm thêm bài hát ngoài lề, ẩn tuyệt đối liên kết tài khoản cá nhân. Nghe thử <strong style="color: var(--accent-1);">60 giây Cao trào &amp; Bridge</strong>, đắm mình trong <strong style="color: var(--accent-3);">Phòng Lyrics dịch Tiếng Việt</strong> và khám phá gu nhạc 3D.
+              </p>
+            </div>
+
+            <div class="space-y-5">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button type="button" onclick="playRandomFromVault()" class="o-btn o-btn-primary !px-6 !py-3 text-sm sm:text-base">
+                  <span>▶ Phát ngẫu nhiên kho Vũ</span>
+                </button>
+                <button type="button" onclick="switchView('vault')" class="o-btn !px-5 !py-3 text-sm sm:text-base">Mở Kho 8 Playlist</button>
+                <button type="button" onclick="openImportModal()" class="o-btn !px-5 !py-3 text-sm sm:text-base">📂 Nạp 8 tệp CSV</button>
+              </div>
+
+              <!-- Live Telemetry Counters -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t" style="border-color: var(--glass-border);">
+                <div class="p-3 rounded-2xl" style="background: var(--surface-soft);">
+                  <div class="font-mono-tech text-2xl sm:text-3xl font-extrabold" id="statTotalTracks">0</div>
+                  <div class="text-xs font-bold mt-0.5" style="color: var(--text-muted);">Bài nhạc thật</div>
+                </div>
+                <div class="p-3 rounded-2xl" style="background: var(--surface-soft);">
+                  <div class="font-mono-tech text-2xl sm:text-3xl font-extrabold" style="color: var(--accent-1);" id="statFilledPlaylists">0/8</div>
+                  <div class="text-xs font-bold mt-0.5" style="color: var(--text-muted);">Playlist đã nạp</div>
+                </div>
+                <div class="p-3 rounded-2xl" style="background: var(--surface-soft);">
+                  <div class="font-mono-tech text-2xl sm:text-3xl font-extrabold" style="color: var(--accent-3);" id="statArtists">0</div>
+                  <div class="text-xs font-bold mt-0.5" style="color: var(--text-muted);">Nghệ sĩ góp mặt</div>
+                </div>
+                <div class="p-3 rounded-2xl" style="background: var(--surface-soft);">
+                  <div class="font-mono-tech text-2xl sm:text-3xl font-extrabold" style="color: var(--accent-rose);" id="statLoved">0</div>
+                  <div class="text-xs font-bold mt-0.5" style="color: var(--text-muted);">Bài thả tim hợp gu</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Panel: 1-Step 8-CSV Direct Dropzone + Now Playing Showcase -->
+          <div class="lg:col-span-5 flex flex-col gap-5">
+            <!-- Direct 8-File Exportify Dropzone Card -->
+            <div id="heroCsvDropzone" class="glass-3d prism-rim rounded-[30px] p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4 border-2 border-dashed cursor-pointer" style="border-color: var(--glass-border-strong);" onclick="triggerCsvPicker()">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <span class="font-mono-tech text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full" style="background: rgba(56,189,248,0.16); color: var(--accent-1);">ĐỒNG BỘ 1 CHẠM • 8 FILE EXPORTIFY</span>
+                  <h2 class="font-heading text-xl sm:text-2xl mt-2 leading-snug">Kéo Thả Hoặc Chọn Cùng Lúc 8 Tệp <span class="font-poetic text-[1.18em]" style="color: var(--accent-1);">.CSV</span></h2>
+                </div>
+                <div class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 text-xl" style="background: var(--surface-soft);">📂</div>
+              </div>
+
+              <p class="text-xs sm:text-sm font-medium leading-relaxed" style="color: var(--text-secondary);">
+                Web tự động khớp chính xác từng tệp vào đúng 8 playlist (đổi sẵn <strong>Tình Đầu Mùa Hạ</strong> &amp; <strong>Tình Cuối Mùa Đông</strong>), tự tải ảnh bìa album thật + nhạc 60s Cao trào + Lyrics dịch Việt và xóa sạch mọi link tài khoản Spotify.
+              </p>
+
+              <!-- 8-Slot Checklist Chips -->
+              <div id="eightSlotsStatusGrid" class="grid grid-cols-2 gap-1.5"></div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t" style="border-color: var(--glass-border);">
+                <span class="text-xs font-bold" style="color: var(--accent-3);">Sau khi nạp xong → bấm Xuất GitHub để lưu vĩnh viễn!</span>
+                <button type="button" onclick="event.stopPropagation();exportStandaloneGitHubHTML()" class="o-btn o-btn-primary !py-1.5 !px-3.5 text-xs">🚀 Xuất GitHub HTML</button>
+              </div>
+            </div>
+
+            <!-- Live Now Playing Mini-Card -->
+            <div id="heroNowCard" class="glass-3d rounded-[26px] p-4 flex items-center gap-4"></div>
+          </div>
+        </div>
+
+        <!-- 3D Perspective Coverflow Carousel -->
+        <div class="glass-3d prism-rim rounded-[34px] p-5 sm:p-8 space-y-4">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <span class="font-mono-tech text-xs font-extrabold uppercase tracking-widest" style="color: var(--accent-1);">SÂN KHẤU 3D COVERFLOW • 8 DANH SÁCH PHÁT</span>
+              <h2 class="font-heading text-2xl sm:text-4xl mt-1">Lướt Không Gian <span class="font-poetic text-[1.15em]" style="color: var(--accent-1);">8 Playlist</span> Của Vũ</h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="moveCoverflow(-1)" class="o-btn !px-3.5 !py-2 text-sm">&larr;</button>
+              <span id="cfCounter" class="font-mono-tech text-xs font-extrabold px-2">1 / 8</span>
+              <button type="button" onclick="moveCoverflow(1)" class="o-btn !px-3.5 !py-2 text-sm">&rarr;</button>
+              <button type="button" onclick="openActiveCoverflowPlaylist()" class="o-btn o-btn-primary !px-4 !py-2 text-xs sm:text-sm">Mở danh sách</button>
+            </div>
+          </div>
+
+          <div class="coverflow-stage" id="coverflowStage"></div>
+          <div id="coverflowCaption" class="text-center space-y-1"></div>
+        </div>
+
+        <!-- Ocean Vibe Mood Roulette (Strictly Draws From Vũ's Real Playlists!) -->
+        <div class="glass-3d prism-rim rounded-[32px] p-5 sm:p-7 space-y-5">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <span class="font-mono-tech text-xs font-extrabold uppercase tracking-widest" style="color: var(--accent-3);">OCEAN VIBE ROULETTE • RÚT BÀI TỪ KHO THẬT</span>
+              <h2 class="font-heading text-2xl sm:text-4xl mt-1">Hôm Nay Bạn Muốn Đắm Mình Trong <span class="font-poetic text-[1.15em]" style="color: var(--accent-3);">Cảm Xúc Nào?</span></h2>
+            </div>
+            <button type="button" onclick="spinMoodRoulette(activeMoodKey)" class="o-btn o-btn-primary text-xs sm:text-sm">🎲 Rút Ngẫu Nhiên 1 Bài</button>
+          </div>
+          <div class="flex flex-wrap gap-2" id="moodBtnRow"></div>
+          <div id="moodRouletteCard"></div>
+        </div>
+
+        <!-- All 8 Curated 3D Tilt Playlist Cards -->
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <span class="font-mono-tech text-xs font-extrabold uppercase tracking-widest" style="color: var(--accent-1);">8 BỘ SƯU TẬP CHÍNH CHỦ</span>
+              <h2 class="font-heading text-2xl sm:text-4xl mt-1">Chọn Một <span class="font-poetic text-[1.15em]" style="color: var(--accent-1);">Không Gian</span> Để Thưởng Thức</h2>
+            </div>
+            <button type="button" onclick="openImportModal()" class="o-btn text-xs sm:text-sm">📂 Quản lý 8 CSV</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" id="homePlaylistGrid"></div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           VIEW 2: VAULT — COMPLETE 8 PLAYLISTS ARCHIVE
+           ==================================================================== -->
+      <section id="view-vault" class="view-section space-y-6">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <span class="font-mono-tech text-xs font-extrabold uppercase tracking-widest" style="color: var(--accent-1);">COMPLETE ARCHIVE • TOÀN BỘ KHO NHẠC</span>
+            <h2 class="font-heading text-3xl sm:text-5xl mt-1">Kho Tàng <span class="font-poetic text-[1.14em]" style="color: var(--accent-1);">Tất Cả Bài Hát</span> Yêu Thích</h2>
+            <p class="text-sm sm:text-base font-medium mt-1.5" style="color: var(--text-secondary);">Hiển thị 100% bài hát chính xác từ 8 tệp Exportify của Vũ — chạm vào tên ca sĩ để xem trọn bộ bài của nghệ sĩ đó.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="playCurrentVaultQueue(false)" class="o-btn o-btn-primary text-xs sm:text-sm">▶ Phát danh sách này</button>
+            <button type="button" onclick="playCurrentVaultQueue(true)" class="o-btn text-xs sm:text-sm">⇄ Trộn phát</button>
+            <button type="button" onclick="openImportModal()" class="o-btn text-xs sm:text-sm">📂 Nạp thêm CSV</button>
+          </div>
+        </div>
+
+        <!-- Playlist Selector Pills -->
+        <div class="flex flex-wrap gap-2" id="vaultPlaylistTabs"></div>
+
+        <!-- Selected Playlist Hero Banner -->
+        <div id="vaultBanner" class="glass-3d prism-rim rounded-[30px] p-5 sm:p-7"></div>
+
+        <!-- Search & Filter Bar -->
+        <div class="glass-3d rounded-[22px] p-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 flex-1 min-w-[220px]">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="color: var(--accent-1);"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="vaultSearchInput" type="text" placeholder="Tìm chính xác tên bài hát, nghệ sĩ, album trong kho của Vũ..." class="w-full bg-transparent text-sm font-bold outline-none" style="color: var(--text-primary);">
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button id="vaultLovedFilterBtn" type="button" onclick="toggleVaultLovedFilter()" class="o-btn !py-1.5 !px-3.5 text-xs">♥ Chỉ xem bài thả tim</button>
+            <span id="vaultCountLabel" class="font-mono-tech text-xs font-extrabold px-3 py-1.5 rounded-full" style="background: var(--surface-soft); color: var(--accent-1);">0 bài</span>
+          </div>
+        </div>
+
+        <!-- Track List Table -->
+        <div id="vaultTrackList" class="space-y-2.5"></div>
+      </section>
+
+      <!-- ====================================================================
+           VIEW 3: CINEMA BILINGUAL LYRICS ROOM (AUTO-TRANSLATE TO VIETNAMESE)
+           ==================================================================== -->
+      <section id="view-lyrics" class="view-section space-y-6">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <span class="font-mono-tech text-xs font-extrabold uppercase tracking-widest" style="color: var(--accent-3);">CINEMA BILINGUAL LYRICS • TỰ ĐỘNG DỊCH TIẾNG VIỆT</span>
+            <h2 class="font-heading text-3xl sm:text-5xl mt-1">Phòng Lời Bài Hát <span class="font-poetic text-[1.14em]" style="color: var(--accent-3);">Song Ngữ 3D</span></h2>
+            <p class="text-sm sm:text-base font-medium mt-1" style="color: var(--text-secondary);">Tự động tải lời đồng bộ và dịch toàn bộ bài tiếng Anh, Trung, Nhật, Hàn sang Tiếng Việt — bấm nút Quote để xuất ảnh `.PNG` chuẩn Pinterest.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="glass-3d-strong p-1 rounded-full inline-flex gap-1">
+              <button type="button" class="lyr-mode-btn px-3.5 py-1.5 rounded-full text-xs font-bold" data-lmode="bilingual" onclick="setLyricsMode('bilingual')">Song ngữ Việt</button>
+              <button type="button" class="lyr-mode-btn px-3.5 py-1.5 rounded-full text-xs font-bold" data-lmode="vi" onclick="setLyricsMode('vi')">Chỉ Tiếng Việt</button>
+              <button type="button" class="lyr-mode-btn px-3.5 py-1.5 rounded-full text-xs font-bold" data-lmode="orig" onclick="setLyricsMode('orig')">Lời gốc</button>
+            </div>
+            <button type="button" onclick="retranslateCurrentLyrics()" class="o-btn text-xs">🌐 Dịch lại Tiếng Việt</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left Spinning Album Vinyl Showcase -->
+          <div id="lyricsDeckLeft" class="lg:col-span-4 glass-3d prism-rim rounded-[30px] p-6 space-y-5 lg:sticky lg:top-6"></div>
+
+          <!-- Right Bilingual Synced Lyrics Stream -->
+          <div class="lg:col-span-8 glass-3d prism-rim rounded-[30px] p-5 sm:p-7 min-h-[460px] flex flex-col">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b" style="border-color: var(--glass-border);">
+              <span id="lyricsStatusBadge" class="font-mono-tech text-xs font-bold" style="color: var(--accent-1);">Chọn một bài hát trong kho để mở Phòng Lyrics</span>
+              <span class="font-mono-tech text-[11px] font-bold" style="color: var(--text-muted);">Chạm câu hát bất kỳ để tạo thẻ Quote .PNG</span>
+            </div>
+            <div id="lyricsStreamBox" class="space-y-3 max-h-[560px] overflow-y-auto pr-1 flex-1"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           VIEW 4: 1V1 MUSIC WORLD CUP ARENA (100% REAL TRACKS FROM VŨ'S VAULT)
+           ==================================================================== -->
+      <section id="view-arena" class="view-section space-y-6">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <span class="font-mono-tech text-xs font-extrabold uppercase tracking-widest" style="color: var(--accent-gold);">MUSIC WORLD CUP • 100% BÀI THẬT TỪ KHO VŨ</span>
+            <h2 class="font-heading text-3xl sm:text-5xl mt-1">Đấu Trường 1v1 Tìm <span class="font-poetic text-[1.14em]" style="color: var(--accent-gold);">Quán Quân</span> Hợp Gu</h2>
+            <p class="text-sm sm:text-base font-medium mt-1" style="color: var(--text-secondary);">Bốc thăm ngẫu nhiên 8 bài thật trong kho nhạc của Vũ — nghe thử 60s Cao trào và bình chọn loại trực tiếp để tìm ra Quán Quân!</p>
+          </div>
+          <button type="button" onclick="initArenaBracket()" class="o-btn o-btn-primary text-xs sm:text-sm">🎲 Bốc thăm giải mới</button>
+        </div>
+
+        <div id="arenaStage" class="glass-3d prism-rim rounded-[32px] p-5 sm:p-8"></div>
+      </section>
+
+      <!-- ====================================================================
+           VIEW 5: SONIC DNA & 3D HOLOGRAM TASTE PASSPORT
+           ==================================================================== -->
+      <section id="view-taste" class="view-section space-y-6">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <span class="font-mono-tech text-xs font-extrabold uppercase tracking-widest" style="color: var(--accent-1);">SONIC DNA &amp; 3D COMPATIBILITY PASSPORT</span>
+            <h2 class="font-heading text-3xl sm:text-5xl mt-1">Phân Tích Gu Nhạc &amp; <span class="font-poetic text-[1.14em]" style="color: var(--accent-3);">Thẻ 3D Hologram</span></h2>
+            <p class="text-sm sm:text-base font-medium mt-1" style="color: var(--text-secondary);">Thống kê trực tiếp từ dữ liệu thật của Vũ (bấm tên nghệ sĩ để mở kho bài) + xuất ảnh thẻ độ hợp gu gửi lại cho Vũ.</p>
+          </div>
+          <button type="button" onclick="downloadPassportPNG()" class="o-btn o-btn-primary text-xs sm:text-sm">📸 Tải Thẻ Hợp Gu (.PNG)</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left Sonic DNA Analytics -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="glass-3d prism-rim rounded-[28px] p-5 sm:p-6 space-y-4">
+              <div class="font-mono-tech text-xs font-extrabold uppercase tracking-widest" style="color: var(--accent-1);">PHÂN BỐ 8 DANH SÁCH PHÁT</div>
+              <div id="tastePlaylistBars" class="space-y-3"></div>
+            </div>
+            <div class="glass-3d prism-rim rounded-[28px] p-5 sm:p-6 space-y-4">
+              <div class="font-mono-tech text-xs font-extrabold uppercase tracking-widest" style="color: var(--accent-3);">TOP NGHỆ SĨ XUẤT HIỆN NHIỀU NHẤT TRONG KHO VŨ</div>
+              <div id="tasteTopArtists" class="flex flex-wrap gap-2"></div>
+            </div>
+          </div>
+
+          <!-- Right Interactive 3D Hologram Passport -->
+          <div class="lg:col-span-5 glass-3d prism-rim rounded-[30px] p-5 sm:p-6 space-y-4">
+            <div class="font-mono-tech text-xs font-extrabold uppercase tracking-widest" style="color: var(--accent-gold);">HỘ CHIẾU HỢP GU 3D</div>
+            <input id="visitorNameInput" type="text" placeholder="Nhập tên của bạn (VD: Minh Anh)" class="w-full rounded-2xl px-4 py-2.5 text-sm font-bold outline-none" style="background: var(--input-bg); border: 1.5px solid var(--glass-border-strong); color: var(--text-primary);">
+            <div id="hologramCardPreview" class="tilt-3d rounded-[26px] p-6 text-white space-y-4 shadow-2xl" style="background: linear-gradient(135deg, #0369A1 0%, #1E3A8A 48%, #0F766E 100%); border: 1.5px solid rgba(255,255,255,0.38);"></div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="copyTasteSummary()" class="o-btn text-xs flex-1">Sao chép Kết quả</button>
+              <button type="button" onclick="downloadPassportPNG()" class="o-btn o-btn-primary text-xs flex-1">Tải Thẻ Ảnh (.PNG)</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       FLOATING GLASS AUDIO PLAYER DOCK (60S CHORUS / BRIDGE + SPEED + YOUTUBE)
+       ======================================================================== -->
+  <div class="player-dock glass-3d-strong prism-rim rounded-[26px] px-3.5 sm:px-5 py-3">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-3">
+      <!-- Track Info -->
+      <div class="flex items-center gap-3 w-full md:w-[30%] min-w-0">
+        <div class="relative w-12 h-12 rounded-2xl overflow-hidden shrink-0 cursor-pointer border" style="border-color: var(--glass-border-strong);" onclick="switchView('lyrics')">
+          <img id="playerArt" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=300&q=80" alt="Art" class="w-full h-full object-cover">
+        </div>
+        <div class="min-w-0 flex-1">
+          <div id="playerTitle" class="font-display font-bold text-sm sm:text-base truncate">Chưa phát bài hát nào</div>
+          <div id="playerArtist" class="text-xs font-semibold truncate" style="color: var(--text-muted);">Nạp 8 tệp CSV hoặc chọn 1 bài trong kho</div>
+        </div>
+        <button id="playerLoveBtn" type="button" onclick="toggleLoveCurrent()" class="w-9 h-9 rounded-full flex items-center justify-center text-base shrink-0" style="background: var(--surface-soft); color: var(--text-secondary);">♡</button>
+      </div>
+
+      <!-- Center Playback Controls + 60s Dual Progress -->
+      <div class="flex flex-col items-center gap-1.5 w-full md:w-[40%]">
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button id="shuffleBtn" type="button" onclick="toggleShuffle()" class="text-xs font-bold px-2 py-1 rounded-lg opacity-70 hover:opacity-100" title="Trộn bài">⇄</button>
+          <button type="button" onclick="playPrevTrack()" class="w-8 h-8 rounded-full flex items-center justify-center" style="background: var(--surface-soft);" title="Bài trước">⏮</button>
+          <button id="playPauseBtn" type="button" onclick="togglePlayPause()" class="w-11 h-11 rounded-full flex items-center justify-center text-white text-base font-bold shadow-lg transition-transform hover:scale-105" style="background: var(--btn-grad);" title="Phát / Tạm dừng (Space)">▶</button>
+          <button type="button" onclick="playNextTrack()" class="w-8 h-8 rounded-full flex items-center justify-center" style="background: var(--surface-soft);" title="Bài sau">⏭</button>
+          <button id="repeatBtn" type="button" onclick="toggleRepeat()" class="text-xs font-bold px-2 py-1 rounded-lg opacity-70 hover:opacity-100" title="Lặp lại">↻</button>
+        </div>
+
+        <div class="w-full flex items-center gap-2">
+          <span id="timeElapsed" class="font-mono-tech text-[10px] font-bold w-8 text-right" style="color: var(--text-muted);">0:00</span>
+          <input id="seekBar" type="range" min="0" max="60" value="0" step="0.2" class="flex-1 h-1.5 accent-[#38BDF8] cursor-pointer">
+          <span id="timeTotal" class="font-mono-tech text-[10px] font-bold w-8" style="color: var(--text-muted);">1:00</span>
+        </div>
+      </div>
+
+      <!-- Right Smart Audio Controls (60s Chorus/Bridge, Speed, Lyrics, YouTube Full) -->
+      <div class="flex items-center justify-end gap-1.5 flex-wrap w-full md:w-[30%]">
+        <button id="durModeBtn" type="button" onclick="cycleDurationMode()" class="font-mono-tech text-[10px] font-extrabold px-2.5 py-1.5 rounded-full" style="background: rgba(56,189,248,0.16); color: var(--accent-1);" title="Chuyển chế độ 60s Cao trào / 30s Hook">⏱ 60s Cao trào</button>
+        <button id="segModeBtn" type="button" onclick="cycleSegmentFocus()" class="font-mono-tech text-[10px] font-extrabold px-2.5 py-1.5 rounded-full" style="background: var(--surface-soft); color: var(--text-primary);" title="Chọn đoạn nhạc: Cao trào / Bridge / Điệp khúc cuối">🔥 Chorus</button>
+        <button id="speedBtn" type="button" onclick="cyclePlaybackSpeed()" class="font-mono-tech text-[10px] font-extrabold px-2.5 py-1.5 rounded-full" style="background: var(--surface-soft); color: var(--text-primary);" title="Tốc độ: Chuẩn / Slowed / Sped-Up">1.0x</button>
+        <button type="button" onclick="switchView('lyrics')" class="font-mono-tech text-[10px] font-extrabold px-2.5 py-1.5 rounded-full" style="background: rgba(45,212,191,0.16); color: var(--accent-3);">✨ Lyrics</button>
+        <button id="ytFullBtn" type="button" onclick="openCurrentOnYouTube()" class="font-mono-tech text-[10px] font-extrabold px-2.5 py-1.5 rounded-full text-white" style="background: linear-gradient(135deg, #E11D48, #BE123C);">▶ YouTube Full</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL: 8-PLAYLIST EXPORTIFY CSV IMPORTER & MANAGER
+       ======================================================================== -->
+  <div id="importModal" class="fixed inset-0 z-[190] hidden items-center justify-center p-4" style="background: rgba(2, 10, 24, 0.72); backdrop-filter: blur(14px);">
+    <div class="glass-3d-strong prism-rim rounded-[30px] max-w-3xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-7 space-y-5">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="font-mono-tech text-[11px] font-extrabold uppercase tracking-widest" style="color: var(--accent-1);">EXPORTIFY 8-FILE STUDIO • ZERO SPOTIFY LINKS</span>
+          <h3 class="font-heading text-2xl sm:text-3xl mt-1">Nạp Toàn Bộ 8 Tệp Exportify (.CSV) Của Vũ</h3>
+          <p class="text-xs sm:text-sm font-medium mt-1" style="color: var(--text-secondary);">Chọn cùng lúc cả 8 tệp `.csv` trên máy bạn — web tự nhận diện tên tệp, giữ nguyên 100% bài hát thật, tự đổi tên <strong>Tình Đầu Mùa Hạ</strong> &amp; <strong>Tình Cuối Mùa Đông</strong> và ẩn toàn bộ đường dẫn tài khoản Spotify.</p>
+        </div>
+        <button type="button" onclick="closeImportModal()" class="o-btn !px-3 !py-1 text-lg">&times;</button>
+      </div>
+
+      <!-- Drop Area -->
+      <div id="modalDropzone" onclick="triggerCsvPicker()" class="rounded-[24px] p-6 text-center border-2 border-dashed cursor-pointer transition-all space-y-2" style="border-color: var(--accent-1); background: var(--surface-soft);">
+        <div class="text-3xl">📂🌊</div>
+        <div class="font-heading text-lg">Bấm vào đây hoặc kéo thả cùng lúc 8 tệp Exportify (.CSV)</div>
+        <div class="text-xs font-semibold" style="color: var(--text-muted);">Hỗ trợ: Liked_Songs.csv, Lovesick_songs...csv, Trung_Only...csv, It's_time_to_chill...csv, Remix_songs...csv, English_songs...csv, Chinese_and_Japanese...csv, BlackPink_songs...csv</div>
+      </div>
+
+      <!-- 8 Playlists Detailed Status List -->
+      <div id="modalEightChecklist" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+
+      <!-- Manual Paste Fallback (Per Playlist) -->
+      <div class="rounded-2xl p-4 space-y-3 border" style="background: var(--surface-soft); border-color: var(--glass-border);">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="font-mono-tech text-xs font-extrabold" style="color: var(--accent-3);">HOẶC DÁN DANH SÁCH THỦ CÔNG (MỖI DÒNG: TÊN BÀI - CA SĨ)</span>
+          <select id="pasteTargetPl" class="rounded-xl px-3 py-1.5 text-xs font-bold outline-none" style="background: var(--input-bg); border: 1px solid var(--glass-border-strong); color: var(--text-primary);"></select>
+        </div>
+        <textarea id="pasteTracksArea" rows="3" placeholder="Ví dụ:&#10;海屿你 - 马也_Crabbit&#10;See Tình - Hoàng Thùy Linh" class="w-full rounded-xl p-3 text-xs font-semibold outline-none" style="background: var(--input-bg); border: 1px solid var(--glass-border-strong); color: var(--text-primary);"></textarea>
+        <div class="flex flex-wrap justify-between gap-2">
+          <button type="button" onclick="importPastedTracks()" class="o-btn o-btn-primary text-xs">Nạp danh sách vừa dán</button>
+          <div class="flex gap-2">
+            <button type="button" onclick="exportStandaloneGitHubHTML()" class="o-btn text-xs">🚀 Xuất GitHub index.html</button>
+            <button type="button" onclick="clearAllVaultTracks()" class="o-btn text-xs" style="color: var(--accent-rose);">Xóa sạch kho</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL: COMMAND PALETTE (CTRL+K / ⌘K)
+       ======================================================================== -->
+  <div id="cmdModal" class="fixed inset-0 z-[195] hidden items-start justify-center pt-[10vh] p-4" style="background: rgba(2, 10, 24, 0.72); backdrop-filter: blur(12px);">
+    <div class="glass-3d-strong prism-rim rounded-[26px] max-w-xl w-full overflow-hidden">
+      <div class="flex items-center gap-3 px-4 py-3.5 border-b" style="border-color: var(--glass-border);">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="color: var(--accent-1);"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="cmdInput" type="text" placeholder="Tìm bài hát thật của Vũ, nghệ sĩ, playlist hoặc chức năng..." class="w-full bg-transparent text-sm sm:text-base font-bold outline-none" style="color: var(--text-primary);">
+        <button type="button" onclick="closeCmdPalette()" class="font-mono-tech text-xs font-bold px-2.5 py-1 rounded-lg" style="background: var(--surface-soft);">ESC</button>
+      </div>
+      <div id="cmdResults" class="max-h-[55vh] overflow-y-auto p-2.5 space-y-1"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL: ARTIST PROFILE DRAWER
+       ======================================================================== -->
+  <div id="artistModal" class="fixed inset-0 z-[195] hidden items-center justify-center p-4" style="background: rgba(2, 10, 24, 0.72); backdrop-filter: blur(14px);">
+    <div id="artistModalBody" class="glass-3d-strong prism-rim rounded-[28px] max-w-2xl w-full max-h-[84vh] overflow-y-auto p-6 space-y-4"></div>
+  </div>
+
+  <!-- Toast Box (Never uses alert/confirm) -->
+  <div id="toastBox" class="fixed bottom-28 left-1/2 z-[230] px-5 py-3 rounded-full text-xs sm:text-sm font-bold text-white shadow-2xl" style="background: linear-gradient(135deg, #0369A1, #1E3A8A); border: 1px solid rgba(255,255,255,0.32);"></div>
+
+  <!-- ========================================================================
+       COMPLETE SELF-CONTAINED JAVASCRIPT ENGINE
+       ======================================================================== -->
+  <script>
+    /* ========================================================================
+       1. EXACT 8 EXPORTIFY PLAYLISTS (ZERO OUTSIDE/FILLER SONGS — 100% CLEAN)
+       ======================================================================== */
+    const DEFAULT_PLAYLISTS = [
+      {
+        id: "liked",
+        name: "Liked Songs",
+        subtitle: "Kho Yêu Thích Tổng Hợp",
+        csvHint: "Liked_Songs.csv",
+        matchRegex: /liked/i,
+        mood: "all",
+        vibeTag: "SIGNATURE ARCHIVE",
+        accent: "#38BDF8",
+        cover: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=85",
+        desc: "Toàn bộ những bản nhạc được Vũ thả tim giữ lại trong hành trình nghe nhạc cá nhân.",
+        tracks: []
+      },
+      {
+        id: "summer",
+        name: "Tình Đầu Mùa Hạ",
+        subtitle: "Giai Điệu Nắng Vàng & Nhung Nhớ",
+        csvHint: "Lovesick_songs💔_-_Tiến_Only.csv",
+        matchRegex: /lovesick|tiến|tien|mùa hạ|mua ha/i,
+        mood: "lovesick",
+        vibeTag: "SUMMER FIRST LOVE",
+        accent: "#60A5FA",
+        cover: "https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&fit=crop&w=900&q=85",
+        desc: "Những giai điệu mềm mại, trong trẻo và day dứt của một mùa hạ không quên.",
+        tracks: []
+      },
+      {
+        id: "winter",
+        name: "Tình Cuối Mùa Đông",
+        subtitle: "Bản Tình Ca Lạnh & Sâu Lắng",
+        csvHint: "Trung_Only_-_My_lost_Boyfriend.csv",
+        matchRegex: /trung|lost|boyfriend|mùa đông|mua dong/i,
+        mood: "melancholy",
+        vibeTag: "WINTER ECHOES",
+        accent: "#818CF8",
+        cover: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=85",
+        desc: "Không gian âm nhạc trầm lắng, sâu sắc như sóng biển mùa đông vỗ bờ trong đêm.",
+        tracks: []
+      },
+      {
+        id: "chill",
+        name: "It's Time to Chill ✨💞",
+        subtitle: "Thư Giãn & Mơ Mộng",
+        csvHint: "It's_time_to_chill✨💞.csv",
+        matchRegex: /chill|time/i,
+        mood: "chill",
+        vibeTag: "DREAMY HORIZON",
+        accent: "#2DD4BF",
+        cover: "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=85",
+        desc: "Nơi thả trôi tâm trí cùng những bản nhạc dịu nhẹ, phù hợp cho buổi chiều ngắm biển.",
+        tracks: []
+      },
+      {
+        id: "remix",
+        name: "Remix Songs 👀",
+        subtitle: "Nhịp Điệu Bùng Nổ Năng Lượng",
+        csvHint: "Remix_songs👀.csv",
+        matchRegex: /remix/i,
+        mood: "energy",
+        vibeTag: "NEON WAVES",
+        accent: "#06B6D4",
+        cover: "https://images.unsplash.com/photo-1505228395891-9a51e7e86bf6?auto=format&fit=crop&w=900&q=85",
+        desc: "Những bản phối remix sôi động, bass căng và nhịp độ cuốn hút đẩy cảm xúc lên cao trào.",
+        tracks: []
+      },
+      {
+        id: "english",
+        name: "English Songs 🎶",
+        subtitle: "US-UK Pop, R&B & Indie",
+        csvHint: "English_songs️🎶.csv",
+        matchRegex: /english/i,
+        mood: "global",
+        vibeTag: "GLOBAL HITS",
+        accent: "#3B82F6",
+        cover: "https://images.unsplash.com/photo-1468581264429-2548ef9eb732?auto=format&fit=crop&w=900&q=85",
+        desc: "Tuyển tập nhạc quốc tế US-UK hiện đại với ca từ ý nghĩa và giai điệu bắt tai.",
+        tracks: []
+      },
+      {
+        id: "cpop_jpop",
+        name: "Chinese & Japanese Songs 🎧",
+        subtitle: "C-Pop Cổ Phong & J-Pop Điện Ảnh",
+        csvHint: "Chinese_and_Japanese_song️s️🎧.csv",
+        matchRegex: /chinese|japanese|cpop|jpop/i,
+        mood: "east",
+        vibeTag: "EASTERN CINEMA",
+        accent: "#34D399",
+        cover: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=85",
+        desc: "Thế giới nhạc Hoa – Nhật đầy chất thơ, tự động dịch lời song ngữ sang Tiếng Việt.",
+        tracks: []
+      },
+      {
+        id: "blackpink",
+        name: "BlackPink Songs 💝",
+        subtitle: "Góc Sân Khấu Iconic K-Pop",
+        csvHint: "BlackPink_songs💝.csv",
+        matchRegex: /blackpink|pink/i,
+        mood: "kpop",
+        vibeTag: "ICONIC STAGE",
+        accent: "#F472B6",
+        cover: "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=85",
+        desc: "Trọn bộ những bản hit rực lửa, cá tính và không thể thiếu của BLACKPINK.",
+        tracks: []
+      }
+    ];
+
+    /* ========================================================================
+       2. STATE, STORAGE-FREE IN-MEMORY + BAKED EMBEDDED VAULT HYDRATION
+       ======================================================================== */
+    let playlists = DEFAULT_PLAYLISTS.map(p => ({ ...p, tracks: [] }));
+    let activeView = "home";
+    let activePlId = "all";
+    let vaultLovedOnly = false;
+    let cfIndex = 1;
+    let activeMoodKey = "all";
+    let lovedIds = new Set();
+
+    /* Playback State (60s Dual-Segment Chorus/Bridge Engine) */
+    let audioEl = new Audio();
+    audioEl.crossOrigin = "anonymous";
+    let playQueue = [];
+    let currentQueueIdx = -1;
+    let currentTrack = null;
+    let isPlaying = false;
+    let isShuffle = false;
+    let isRepeat = false;
+    let durationMode = 60; // 60s Cao trào (Dual-Segment) or 30s Hook
+    let segmentFocus = 0;  // 0: Chorus, 1: Bridge, 2: Final Chorus
+    let playbackSpeed = 1.0;
+    let segmentSources = [];
+    let activeSegmentIdx = 0;
+    let trackMetaCache = new Map();
+
+    /* Lyrics State */
+    let lyricsMode = "bilingual"; // bilingual | vi | orig
+    let currentLyricsData = [];
+    let currentLyricsTrackId = null;
+
+    /* Ocean Ambience Synth */
+    let oceanAudioCtx = null;
+    let oceanNoiseNode = null;
+    let oceanGainNode = null;
+    let oceanAmbienceOn = false;
+
+    const FALLBACK_ART = (title) =>
+      `https://placehold.co/500x500/0369A1/E0F2FE?text=${encodeURIComponent((title || "Aether").slice(0, 14))}`;
+
+    function getAllTracks() {
+      const list = [];
+      playlists.forEach(pl => {
+        pl.tracks.forEach(t => list.push({ ...t, plId: pl.id, plName: pl.name, plAccent: pl.accent, plCover: pl.cover }));
+      });
+      return list;
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.remove("show"), 3200);
+    }
+
+    function copyTextSafe(text, msg) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(msg || "Đã sao chép thành công!");
+      } catch (e) {
+        showToast("Không thể sao chép tự động trên trình duyệt này.");
+      }
+    }
+
+    /* Load baked data if user previously exported standalone GitHub index.html */
+    function loadVaultStartup() {
+      try {
+        const el = document.getElementById("embedded-vault-data");
+        if (el && el.textContent && el.textContent.trim() !== "null") {
+          const parsed = JSON.parse(el.textContent);
+          if (Array.isArray(parsed) && parsed.length) {
+            playlists.forEach(pl => {
+              const found = parsed.find(x => x.id === pl.id);
+              if (found && Array.isArray(found.tracks)) {
+                pl.tracks = found.tracks;
+              }
+            });
+          }
+        }
+      } catch (err) {
+        console.warn("Embedded vault load skipped:", err);
+      }
+    }
+
+    /* ========================================================================
+       3. EXPORTIFY CSV PARSER (AUTO-MATCHES ALL 8 FILES & STRIPS SPOTIFY LINKS)
+       ======================================================================== */
+    function triggerCsvPicker() {
+      const inp = document.getElementById("csvMultiInput");
+      if (inp) { inp.value = ""; inp.click(); }
+    }
+
+    function parseCSVRows(text) {
+      const clean = text.replace(/^\uFEFF/, "");
+      const rows = [];
+      let row = [];
+      let cur = "";
+      let inQuotes = false;
+      for (let i = 0; i < clean.length; i++) {
+        const ch = clean[i];
+        const next = clean[i + 1];
+        if (ch === '"') {
+          if (inQuotes && next === '"') { cur += '"'; i++; }
+          else inQuotes = !inQuotes;
+        } else if (ch === "," && !inQuotes) {
+          row.push(cur); cur = "";
+        } else if ((ch === "\n" || ch === "\r") && !inQuotes) {
+          if (ch === "\r" && next === "\n") i++;
+          row.push(cur);
+          if (row.some(c => c.trim() !== "")) rows.push(row);
+          row = []; cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      if (cur !== "" || row.length) {
+        row.push(cur);
+        if (row.some(c => c.trim() !== "")) rows.push(row);
+      }
+      return rows;
+    }
+
+    function extractTracksFromExportifyCSV(csvText, plId) {
+      const rows = parseCSVRows(csvText);
+      if (rows.length < 2) return [];
+      const headers = rows[0].map(h => h.trim().toLowerCase());
+      const findCol = (patterns) => headers.findIndex(h => patterns.some(p => h.includes(p)));
+
+      const titleIdx = findCol(["track name", "song", "title", "tên bài"]);
+      const artistIdx = findCol(["artist name", "artist", "ca sĩ", "nghệ sĩ"]);
+      const albumIdx = findCol(["album name", "album"]);
+      const durIdx = findCol(["duration", "thời lượng"]);
+
+      const tCol = titleIdx >= 0 ? titleIdx : 1;
+      const aCol = artistIdx >= 0 ? artistIdx : 3;
+
+      const out = [];
+      const seen = new Set();
+      for (let i = 1; i < rows.length; i++) {
+        const r = rows[i];
+        const rawTitle = (r[tCol] || "").trim();
+        const rawArtist = (r[aCol] || "").replace(/;/g, ", ").trim();
+        if (!rawTitle) continue;
+        const key = (rawTitle + "|" + rawArtist).toLowerCase();
+        if (seen.has(key)) continue;
+        seen.add(key);
+
+        let durMs = Number(r[durIdx] || 0);
+        let durStr = durMs > 1000 ? formatTime(durMs / 1000) : "3:30";
+
+        out.push({
+          id: `${plId}_${i}_${Math.random().toString(36).slice(2, 6)}`,
+          title: rawTitle,
+          artist: rawArtist || "Nghệ sĩ",
+          album: (albumIdx >= 0 ? (r[albumIdx] || "").trim() : "") || "Single",
+          duration: durStr,
+          art: "" // Hydrated lazily with real high-res official album artwork
+        });
+      }
+      return out;
+    }
+
+    function detectPlaylistForFilename(filename) {
+      const name = String(filename || "").normalize("NFC");
+      for (const pl of playlists) {
+        if (pl.matchRegex.test(name)) return pl;
+      }
+      return null;
+    }
+
+    async function handleCsvFiles(fileList) {
+      const files = Array.from(fileList || []).filter(f => /\.csv$/i.test(f.name) || f.type.includes("csv"));
+      if (!files.length) {
+        showToast("Hãy chọn các tệp định dạng .CSV xuất từ Exportify!");
+        return;
+      }
+      let matchedFiles = 0;
+      let totalAdded = 0;
+
+      for (const file of files) {
+        const text = await file.text();
+        let targetPl = detectPlaylistForFilename(file.name);
+        if (!targetPl) {
+          // Fallback to first empty playlist if filename was renamed
+          targetPl = playlists.find(p => p.tracks.length === 0) || playlists[0];
+        }
+        const parsed = extractTracksFromExportifyCSV(text, targetPl.id);
+        if (parsed.length) {
+          targetPl.tracks = parsed;
+          matchedFiles++;
+          totalAdded += parsed.length;
+        }
+      }
+
+      syncAllUI();
+      if (matchedFiles > 0) {
+        showToast(`🌊 Đã nạp thành công ${totalAdded} bài thật vào ${matchedFiles} playlist (đã ẩn sạch link Spotify)!`);
+        hydrateVisibleArtwork();
+      } else {
+        showToast("Không đọc được bài hát trong tệp CSV vừa chọn.");
+      }
+    }
+
+    document.getElementById("csvMultiInput").addEventListener("change", e => handleCsvFiles(e.target.files));
+
+    function setupDragDropZone(el) {
+      if (!el) return;
+      ["dragenter", "dragover"].forEach(ev => el.addEventListener(ev, e => {
+        e.preventDefault(); e.stopPropagation(); el.classList.add("drop-active");
+      }));
+      ["dragleave", "drop"].forEach(ev => el.addEventListener(ev, e => {
+        e.preventDefault(); e.stopPropagation(); el.classList.remove("drop-active");
+      }));
+      el.addEventListener("drop", e => {
+        if (e.dataTransfer?.files?.length) handleCsvFiles(e.dataTransfer.files);
+      });
+    }
+
+    function importPastedTracks() {
+      const targetId = document.getElementById("pasteTargetPl").value;
+      const raw = document.getElementById("pasteTracksArea").value.trim();
+      if (!raw) { showToast("Hãy dán ít nhất 1 dòng (Tên bài - Ca sĩ)!"); return; }
+      const pl = playlists.find(p => p.id === targetId);
+      if (!pl) return;
+      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      let added = 0;
+      lines.forEach((line, idx) => {
+        const parts = line.split(/\s[-–—]\s/);
+        const title = (parts[0] || line).trim();
+        const artist = (parts.slice(1).join(" - ") || "Nghệ sĩ").trim();
+        if (title) {
+          pl.tracks.push({
+            id: `${pl.id}_p_${Date.now()}_${idx}`,
+            title, artist, album: pl.name, duration: "3:30", art: ""
+          });
+          added++;
+        }
+      });
+      document.getElementById("pasteTracksArea").value = "";
+      syncAllUI();
+      showToast(`Đã nạp ${added} bài vào "${pl.name}"!`);
+      hydrateVisibleArtwork();
+    }
+
+    function clearAllVaultTracks() {
+      playlists.forEach(p => { p.tracks = []; });
+      currentTrack = null;
+      audioEl.pause();
+      isPlaying = false;
+      syncAllUI();
+      showToast("Đã làm trống toàn bộ 8 playlist — sẵn sàng nạp mới.");
+    }
+
+    /* Export Standalone index.html with 100% Baked Tracks for GitHub Pages */
+    function exportStandaloneGitHubHTML() {
+      const total = getAllTracks().length;
+      const cleanData = playlists.map(p => ({ id: p.id, tracks: p.tracks }));
+      const jsonSafe = JSON.stringify(cleanData).replace(/<\/script>/gi, "<\\/script>");
+      const docClone = document.documentElement.cloneNode(true);
+      const dataTag = docClone.querySelector("#embedded-vault-data");
+      if (dataTag) dataTag.textContent = jsonSafe;
+      const fullHtml = "<!DOCTYPE html>\n" + docClone.outerHTML;
+      const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "index.html";
+      a.click();
+      showToast(total
+        ? `🚀 Đã xuất tệp index.html nhúng cứng ${total} bài thật — đưa thẳng lên GitHub Pages!`
+        : "🚀 Đã xuất tệp index.html (mẹo: nạp 8 tệp CSV trước để nhúng sẵn toàn bộ bài vào web!)");
+    }
+
+    /* ========================================================================
+       4. REAL AUDIO + HIGH-RES ALBUM ART ENGINE (60S DUAL-SEGMENT CHORUS/BRIDGE)
+       ======================================================================== */
+    function fetchDeezerJSONP(query) {
+      return new Promise(resolve => {
+        const cbName = "dzCb_" + Math.random().toString(36).slice(2, 9);
+        const script = document.createElement("script");
+        const timer = setTimeout(() => { cleanup(); resolve(null); }, 4500);
+        function cleanup() {
+          clearTimeout(timer);
+          delete window[cbName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+        }
+        window[cbName] = (data) => {
+          cleanup();
+          const item = data?.data?.[0];
+          if (item && item.preview) {
+            resolve({
+              preview: item.preview,
+              art: item.album?.cover_big || item.album?.cover_medium || ""
+            });
+          } else resolve(null);
+        };
+        script.onerror = () => { cleanup(); resolve(null); };
+        script.src = `https://api.deezer.com/search?q=${encodeURIComponent(query)}&limit=1&output=jsonp&callback=${cbName}`;
+        document.body.appendChild(script);
+      });
+    }
+
+    async function fetchItunesMeta(query) {
+      try {
+        const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(query)}&media=music&limit=2`);
+        if (!res.ok) return null;
+        const data = await res.json();
+        const item = data?.results?.find(r => r.previewUrl) || data?.results?.[0];
+        if (!item) return null;
+        return {
+          preview: item.previewUrl || "",
+          art: item.artworkUrl100 ? item.artworkUrl100.replace("100x100bb", "600x600bb") : ""
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    async function resolveTrackMedia(track) {
+      const key = `${track.title} ${track.artist}`.toLowerCase().trim();
+      if (trackMetaCache.has(key)) return trackMetaCache.get(key);
+
+      const primaryArtist = (track.artist || "").split(",")[0].trim();
+      const q = `${track.title} ${primaryArtist}`;
+      const [itRes, dzRes] = await Promise.all([fetchItunesMeta(q), fetchDeezerJSONP(q)]);
+
+      const previews = [];
+      if (itRes?.preview) previews.push(itRes.preview);
+      if (dzRes?.preview && dzRes.preview !== itRes?.preview) previews.push(dzRes.preview);
+
+      const art = itRes?.art || dzRes?.art || track.art || "";
+      const meta = { art, previews };
+      trackMetaCache.set(key, meta);
+      if (art) track.art = art;
+      return meta;
+    }
+
+    /* Gently hydrate visible tracks' official album art without overloading API */
+    async function hydrateVisibleArtwork() {
+      const targetTracks = activePlId === "all"
+        ? getAllTracks().slice(0, 18)
+        : (playlists.find(p => p.id === activePlId)?.tracks || []).slice(0, 18);
+
+      for (const t of targetTracks) {
+        if (t.art) continue;
+        const meta = await resolveTrackMedia(t);
+        if (meta.art) {
+          const img = document.querySelector(`img[data-tid="${t.id}"]`);
+          if (img) img.src = meta.art;
+        }
+      }
+    }
+
+    async function playTrackObject(track, queueList = null) {
+      if (!track) return;
+      if (queueList && queueList.length) {
+        playQueue = queueList;
+        currentQueueIdx = playQueue.findIndex(x => x.id === track.id);
+      } else if (!playQueue.length) {
+        playQueue = getAllTracks();
+        currentQueueIdx = playQueue.findIndex(x => x.id === track.id);
+      }
+
+      currentTrack = track;
+      updatePlayerChrome();
+      showToast(`🎵 Đang tải âm thanh thật: ${track.title}...`);
+
+      const meta = await resolveTrackMedia(track);
+      if (meta.art) {
+        track.art = meta.art;
+        document.getElementById("playerArt").src = meta.art;
+        document.getElementById("ambientAlbumMesh").style.backgroundImage = `url('${meta.art}')`;
+        const img = document.querySelector(`img[data-tid="${track.id}"]`);
+        if (img) img.src = meta.art;
+      }
+
+      segmentSources = meta.previews.length ? [...meta.previews] : [];
+      if (durationMode === 60 && segmentSources.length === 1) {
+        // Ensure smooth 60-second showcase even if only 1 preview host returned audio
+        segmentSources.push(segmentSources[0]);
+      }
+
+      activeSegmentIdx = 0;
+      if (!segmentSources.length) {
+        isPlaying = false;
+        updatePlayerChrome();
+        showToast("Không tìm thấy bản nghe thử trực tuyến — bấm ▶ YouTube Full để nghe trọn bài!");
+      } else {
+        startSegmentPlayback(0);
+      }
+
+      renderHeroNowCard();
+      renderVaultTracks();
+      if (activeView === "lyrics") loadLyricsForTrack(track);
+    }
+
+    function startSegmentPlayback(segIdx) {
+      if (!segmentSources[segIdx]) return;
+      activeSegmentIdx = segIdx;
+      audioEl.src = segmentSources[segIdx];
+      audioEl.playbackRate = playbackSpeed;
+
+      audioEl.onloadedmetadata = () => {
+        const dur = audioEl.duration || 30;
+        // Start slightly shifted for Bridge or Final Chorus focus when in 30s mode or second segment
+        if (segmentFocus === 1 && segIdx === 0) audioEl.currentTime = Math.min(dur * 0.25, 7);
+        else if (segmentFocus === 2 && segIdx === 0) audioEl.currentTime = Math.min(dur * 0.45, 13);
+        else if (segIdx === 1 && segmentSources[0] === segmentSources[1]) audioEl.currentTime = Math.min(dur * 0.32, 9);
+      };
+
+      audioEl.play().then(() => {
+        isPlaying = true;
+        updatePlayerChrome();
+      }).catch(() => {
+        isPlaying = false;
+        updatePlayerChrome();
+        showToast("Bấm nút ▶ trên trình phát để phát âm thanh.");
+      });
+    }
+
+    audioEl.addEventListener("ended", () => {
+      if (durationMode === 60 && activeSegmentIdx === 0 && segmentSources.length > 1) {
+        startSegmentPlayback(1);
+      } else if (isRepeat && currentTrack) {
+        startSegmentPlayback(0);
+      } else {
+        playNextTrack();
+      }
+    });
+
+    audioEl.addEventListener("timeupdate", () => {
+      const segDur = audioEl.duration || 30;
+      const totalTarget = durationMode === 60 && segmentSources.length > 1 ? 60 : Math.round(segDur);
+      const elapsed = (activeSegmentIdx * 30) + (audioEl.currentTime || 0);
+      const seek = document.getElementById("seekBar");
+      if (seek) {
+        seek.max = totalTarget;
+        seek.value = Math.min(totalTarget, elapsed);
+      }
+      document.getElementById("timeElapsed").textContent = formatTime(elapsed);
+      document.getElementById("timeTotal").textContent = formatTime(totalTarget);
+      syncActiveLyricHighlight(elapsed);
+    });
+
+    document.getElementById("seekBar").addEventListener("input", e => {
+      const val = Number(e.target.value);
+      if (durationMode === 60 && segmentSources.length > 1) {
+        const targetSeg = val >= 30 ? 1 : 0;
+        const innerTime = val >= 30 ? val - 30 : val;
+        if (targetSeg !== activeSegmentIdx) startSegmentPlayback(targetSeg);
+        audioEl.currentTime = Math.min(audioEl.duration || 29, innerTime);
+      } else {
+        audioEl.currentTime = Math.min(audioEl.duration || 29, val);
+      }
+    });
+
+    function togglePlayPause() {
+      if (!currentTrack) {
+        playRandomFromVault();
+        return;
+      }
+      if (isPlaying) {
+        audioEl.pause();
+        isPlaying = false;
+      } else {
+        audioEl.play().then(() => { isPlaying = true; updatePlayerChrome(); }).catch(() => {});
+      }
+      updatePlayerChrome();
+    }
+
+    function playNextTrack() {
+      if (!playQueue.length) playQueue = getAllTracks();
+      if (!playQueue.length) { openImportModal(); return; }
+      if (isShuffle) {
+        currentQueueIdx = Math.floor(Math.random() * playQueue.length);
+      } else {
+        currentQueueIdx = (currentQueueIdx + 1) % playQueue.length;
+      }
+      playTrackObject(playQueue[currentQueueIdx]);
+    }
+
+    function playPrevTrack() {
+      if (!playQueue.length) playQueue = getAllTracks();
+      if (!playQueue.length) return;
+      currentQueueIdx = (currentQueueIdx - 1 + playQueue.length) % playQueue.length;
+      playTrackObject(playQueue[currentQueueIdx]);
+    }
+
+    function playRandomFromVault() {
+      const all = getAllTracks();
+      if (!all.length) {
+        openImportModal();
+        showToast("Hãy nạp 8 tệp Exportify CSV của Vũ trước để phát nhạc thật nhé!");
+        return;
+      }
+      const shuf = [...all].sort(() => Math.random() - 0.5);
+      playTrackObject(shuf[0], shuf);
+    }
+
+    function playCurrentVaultQueue(shuffleMode) {
+      const list = getFilteredVaultTracks();
+      if (!list.length) {
+        openImportModal();
+        showToast("Playlist này đang chờ nạp tệp Exportify (.CSV)!");
+        return;
+      }
+      const q = shuffleMode ? [...list].sort(() => Math.random() - 0.5) : [...list];
+      isShuffle = shuffleMode;
+      playTrackObject(q[0], q);
+    }
+
+    function toggleShuffle() {
+      isShuffle = !isShuffle;
+      document.getElementById("shuffleBtn").style.color = isShuffle ? "var(--accent-1)" : "inherit";
+      showToast(isShuffle ? "Đã bật Trộn bài" : "Đã tắt Trộn bài");
+    }
+
+    function toggleRepeat() {
+      isRepeat = !isRepeat;
+      document.getElementById("repeatBtn").style.color = isRepeat ? "var(--accent-3)" : "inherit";
+      showToast(isRepeat ? "Đã bật Lặp lại bài hiện tại" : "Đã tắt Lặp lại");
+    }
+
+    function cycleDurationMode() {
+      durationMode = durationMode === 60 ? 30 : 60;
+      document.getElementById("durModeBtn").textContent = durationMode === 60 ? "⏱ 60s Cao trào" : "⏱ 30s Hook";
+      showToast(durationMode === 60 ? "Chế độ Nghe thử 60 giây Cao trào (2 đoạn nối mượt)" : "Chế độ Nghe thử 30 giây Hook");
+    }
+
+    function cycleSegmentFocus() {
+      const labels = ["🔥 Chorus", "🌉 Bridge", "✨ Cao trào"];
+      segmentFocus = (segmentFocus + 1) % labels.length;
+      document.getElementById("segModeBtn").textContent = labels[segmentFocus];
+      showToast(`Đã chuyển điểm nhấn sang: ${labels[segmentFocus]}`);
+    }
+
+    function cyclePlaybackSpeed() {
+      const speeds = [1.0, 0.85, 1.15];
+      const labels = ["1.0x", "🌙 0.85x", "⚡ 1.15x"];
+      const idx = (speeds.indexOf(playbackSpeed) + 1) % speeds.length;
+      playbackSpeed = speeds[idx];
+      audioEl.playbackRate = playbackSpeed;
+      document.getElementById("speedBtn").textContent = labels[idx];
+      showToast(`Tốc độ phát: ${labels[idx]}`);
+    }
+
+    function openTrackOnYouTube(title, artist) {
+      const q = encodeURIComponent(`${title} ${artist} official audio`);
+      window.open(`https://www.youtube.com/results?search_query=${q}`, "_blank", "noopener");
+    }
+
+    function openCurrentOnYouTube() {
+      if (!currentTrack) { showToast("Hãy chọn 1 bài hát trước!"); return; }
+      openTrackOnYouTube(currentTrack.title, currentTrack.artist);
+    }
+
+    function toggleLoveTrack(trackId) {
+      if (lovedIds.has(trackId)) lovedIds.delete(trackId);
+      else lovedIds.add(trackId);
+      updatePlayerChrome();
+      renderStats();
+      renderVaultTracks();
+      renderTasteView();
+    }
+
+    function toggleLoveCurrent() {
+      if (!currentTrack) return;
+      toggleLoveTrack(currentTrack.id);
+    }
+
+    function updatePlayerChrome() {
+      document.getElementById("playPauseBtn").textContent = isPlaying ? "⏸" : "▶";
+      if (!currentTrack) return;
+      document.getElementById("playerTitle").textContent = currentTrack.title;
+      document.getElementById("playerArtist").textContent = `${currentTrack.artist} • ${currentTrack.plName || ""}`;
+      document.getElementById("playerArt").src = currentTrack.art || currentTrack.plCover || FALLBACK_ART(currentTrack.title);
+      const loved = lovedIds.has(currentTrack.id);
+      const btn = document.getElementById("playerLoveBtn");
+      btn.textContent = loved ? "♥" : "♡";
+      btn.style.color = loved ? "#FB7185" : "var(--text-secondary)";
+      const vinyl = document.getElementById("lyricsVinylImg");
+      if (vinyl) vinyl.classList.toggle("vinyl-paused", !isPlaying);
+    }
+
+    /* Ambient Ocean Waves Generator (Pure Web Audio API — Zero External Audio Files) */
+    function toggleOceanAmbience() {
+      const btn = document.getElementById("seaSoundBtn");
+      if (oceanAmbienceOn) {
+        if (oceanGainNode) oceanGainNode.gain.setTargetAtTime(0.0001, oceanAudioCtx.currentTime, 0.4);
+        oceanAmbienceOn = false;
+        btn.style.background = "";
+        btn.style.color = "";
+        showToast("Đã tắt tiếng sóng biển hòa nền");
+        return;
+      }
+      try {
+        if (!oceanAudioCtx) {
+          oceanAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const bufferSize = 2 * oceanAudioCtx.sampleRate;
+          const buffer = oceanAudioCtx.createBuffer(1, bufferSize, oceanAudioCtx.sampleRate);
+          const out = buffer.getChannelData(0);
+          let b0 = 0, b1 = 0, b2 = 0;
+          for (let i = 0; i < bufferSize; i++) {
+            const w = Math.random() * 2 - 1;
+            b0 = 0.997 * b0 + w * 0.029;
+            b1 = 0.985 * b1 + w * 0.032;
+            b2 = 0.950 * b2 + w * 0.048;
+            out[i] = (b0 + b1 + b2) * 0.4;
+          }
+          oceanNoiseNode = oceanAudioCtx.createBufferSource();
+          oceanNoiseNode.buffer = buffer;
+          oceanNoiseNode.loop = true;
+
+          const filter = oceanAudioCtx.createBiquadFilter();
+          filter.type = "lowpass";
+          filter.frequency.value = 420;
+
+          oceanGainNode = oceanAudioCtx.createGain();
+          oceanGainNode.gain.value = 0.001;
+
+          // Slow ocean breathing LFO
+          const lfo = oceanAudioCtx.createOscillator();
+          const lfoGain = oceanAudioCtx.createGain();
+          lfo.frequency.value = 0.12;
+          lfoGain.gain.value = 180;
+          lfo.connect(lfoGain);
+          lfoGain.connect(filter.frequency);
+          lfo.start();
+
+          oceanNoiseNode.connect(filter);
+          filter.connect(oceanGainNode);
+          oceanGainNode.connect(oceanAudioCtx.destination);
+          oceanNoiseNode.start();
+        }
+        if (oceanAudioCtx.state === "suspended") oceanAudioCtx.resume();
+        oceanGainNode.gain.setTargetAtTime(0.08, oceanAudioCtx.currentTime, 0.5);
+        oceanAmbienceOn = true;
+        btn.style.background = "var(--btn-grad)";
+        btn.style.color = "#fff";
+        showToast("🌊 Đã bật tiếng biển êm dịu hòa nền");
+      } catch {
+        showToast("Trình duyệt không hỗ trợ bộ tổng hợp tiếng biển.");
+      }
+    }
+
+    /* ========================================================================
+       5. BILINGUAL LYRICS ENGINE (AUTO-TRANSLATE FOREIGN SONGS TO VIETNAMESE)
+       ======================================================================== */
+    function isVietnameseText(str) {
+      return /[ăâđêôơưàáạảãầấậẩẫằắặẳẵèéẹẻẽềếệểễìíịỉĩòóọỏõồốộổỗờớợởỡùúụủũừứựửữỳýỵỷỹ]/i.test(str || "");
+    }
+
+    async function translateLinesToVietnamese(lines) {
+      const joined = lines.map(l => l.orig).join("\n");
+      if (!joined.trim() || isVietnameseText(joined)) {
+        return lines.map(l => ({ ...l, vi: l.orig }));
+      }
+      // Translate in smooth chunks using public translate endpoint (fallback gracefully)
+      const chunked = [];
+      const CHUNK = 12;
+      for (let i = 0; i < lines.length; i += CHUNK) {
+        const slice = lines.slice(i, i + CHUNK);
+        const text = slice.map(s => s.orig).join("\n");
+        try {
+          const res = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=vi&dt=t&q=${encodeURIComponent(text)}`);
+          if (res.ok) {
+            const data = await res.json();
+            const translatedFull = (data[0] || []).map(part => part[0]).join("");
+            const splitVi = translatedFull.split("\n");
+            slice.forEach((item, idx) => chunked.push({ ...item, vi: (splitVi[idx] || item.orig).trim() }));
+            continue;
+          }
+        } catch {}
+        slice.forEach(item => chunked.push({ ...item, vi: "" }));
+      }
+      return chunked;
+    }
+
+    async function loadLyricsForTrack(track, forceReload = false) {
+      renderLyricsLeftDeck();
+      const box = document.getElementById("lyricsStreamBox");
+      const badge = document.getElementById("lyricsStatusBadge");
+      if (!track) {
+        badge.textContent = "Chưa chọn bài hát nào";
+        box.innerHTML = `<div class="p-10 text-center space-y-3">
+          <div class="text-4xl">✨🎧</div>
+          <div class="font-heading text-xl">Chọn 1 bài nhạc thật trong Kho 8 Playlist</div>
+          <p class="text-sm" style="color: var(--text-muted);">Hệ thống sẽ tự động tải lời đồng bộ và dịch toàn bộ sang Tiếng Việt ngay tại đây.</p>
+          <button type="button" onclick="switchView('vault')" class="o-btn o-btn-primary text-xs">Mở Kho 8 Playlist</button>
+        </div>`;
+        return;
+      }
+
+      if (currentLyricsTrackId === track.id && currentLyricsData.length && !forceReload) {
+        renderLyricsLines();
+        return;
+      }
+
+      currentLyricsTrackId = track.id;
+      badge.textContent = `Đang tìm lời bài hát & dịch Tiếng Việt cho "${track.title}"...`;
+      box.innerHTML = `<div class="p-10 text-center font-bold animate-pulse" style="color: var(--accent-1);">🌊 Đang kết nối kho LRC đồng bộ và dịch sang Tiếng Việt...</div>`;
+
+      try {
+        const primaryArtist = (track.artist || "").split(",")[0].trim();
+        const res = await fetch(`https://lrclib.net/api/search?q=${encodeURIComponent(track.title + " " + primaryArtist)}`);
+        const list = res.ok ? await res.json() : [];
+        const match = list.find(x => x.syncedLyrics) || list.find(x => x.plainLyrics);
+
+        if (!match) {
+          currentLyricsData = [];
+          badge.textContent = `Chưa có sẵn tệp lời LRC cho "${track.title}"`;
+          box.innerHTML = `<div class="p-10 text-center space-y-3">
+            <div class="text-3xl">🎼</div>
+            <div class="font-heading text-lg">Kho LRC quốc tế chưa lưu lời cho bài này</div>
+            <button type="button" onclick="openTrackOnYouTube('${escapeHtml(track.title)}','${escapeHtml(track.artist)}')" class="o-btn o-btn-primary text-xs">▶ Mở bản Full kèm Lyrics trên YouTube</button>
+          </div>`;
+          return;
+        }
+
+        let parsed = [];
+        if (match.syncedLyrics) {
+          match.syncedLyrics.split("\n").forEach(line => {
+            const m = line.match(/\[(\d+):(\d+(?:\.\d+)?)\](.*)/);
+            if (m && m[3].trim()) {
+              parsed.push({ time: Number(m[1]) * 60 + Number(m[2]), orig: m[3].trim(), vi: "" });
+            }
+          });
+        } else {
+          match.plainLyrics.split("\n").filter(l => l.trim()).forEach((l, i) => {
+            parsed.push({ time: i * 4, orig: l.trim(), vi: "" });
+          });
+        }
+
+        currentLyricsData = await translateLinesToVietnamese(parsed.slice(0, 65));
+        badge.textContent = `✨ Đã tải ${currentLyricsData.length} câu lời • ${isVietnameseText(currentLyricsData.map(x => x.orig).join(" ")) ? "Bản gốc Tiếng Việt" : "Đã dịch tự động sang Tiếng Việt"}`;
+        renderLyricsLines();
+      } catch {
+        badge.textContent = "Không thể kết nối kho Lyrics lúc này";
+      }
+    }
+
+    function setLyricsMode(mode) {
+      lyricsMode = mode;
+      document.querySelectorAll(".lyr-mode-btn").forEach(b => {
+        const active = b.dataset.lmode === mode;
+        b.style.background = active ? "var(--btn-grad)" : "transparent";
+        b.style.color = active ? "#fff" : "var(--text-secondary)";
+      });
+      renderLyricsLines();
+    }
+
+    function retranslateCurrentLyrics() {
+      if (currentTrack) loadLyricsForTrack(currentTrack, true);
+    }
+
+    function renderLyricsLeftDeck() {
+      const el = document.getElementById("lyricsDeckLeft");
+      if (!currentTrack) {
+        el.innerHTML = `<div class="text-center py-6 space-y-3">
+          <div class="w-40 h-40 mx-auto rounded-full overflow-hidden border-4 shadow-2xl" style="border-color: var(--glass-border-strong);">
+            <img src="${playlists[0].cover}" class="w-full h-full object-cover">
+          </div>
+          <div class="font-display text-2xl">Phòng Nghe Song Ngữ</div>
+          <p class="text-xs font-semibold" style="color: var(--text-muted);">Chạm bất kỳ bài nào để bật đĩa xoay 3D &amp; lời dịch.</p>
+        </div>`;
+        return;
+      }
+      el.innerHTML = `
+        <div class="relative w-48 h-48 mx-auto">
+          <div class="w-full h-full rounded-full overflow-hidden border-4 shadow-2xl" style="border-color: var(--glass-border-strong);">
+            <img id="lyricsVinylImg" src="${currentTrack.art || currentTrack.plCover || FALLBACK_ART(currentTrack.title)}" alt="${escapeHtml(currentTrack.title)}" class="w-full h-full object-cover vinyl-spin ${isPlaying ? '' : 'vinyl-paused'}">
+          </div>
+          <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <div class="w-10 h-10 rounded-full border-2" style="background: var(--bg-base); border-color: rgba(255,255,255,0.4);"></div>
+          </div>
+        </div>
+        <div class="text-center space-y-1">
+          <span class="font-mono-tech text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full" style="background: var(--surface-soft); color: var(--accent-1);">${escapeHtml(currentTrack.plName || "Kho Vũ")}</span>
+          <h3 class="font-display text-2xl leading-tight pt-1">${escapeHtml(currentTrack.title)}</h3>
+          <p class="text-sm font-bold cursor-pointer hover:underline" style="color: var(--accent-3);" onclick="openArtistModal('${escapeHtml(currentTrack.artist)}')">${escapeHtml(currentTrack.artist)}</p>
+        </div>
+        <div class="flex flex-wrap justify-center gap-2">
+          <button type="button" onclick="togglePlayPause()" class="o-btn o-btn-primary text-xs">${isPlaying ? '⏸ Tạm dừng' : '▶ Phát 60s'}</button>
+          <button type="button" onclick="openCurrentOnYouTube()" class="o-btn text-xs">▶ YouTube Full</button>
+        </div>
+      `;
+    }
+
+    function renderLyricsLines() {
+      const box = document.getElementById("lyricsStreamBox");
+      if (!currentLyricsData.length) return;
+      box.innerHTML = currentLyricsData.map((line, idx) => `
+        <div id="lyr-${idx}" class="lyric-line rounded-2xl p-3.5 border border-transparent flex items-start justify-between gap-3">
+          <div class="space-y-1 flex-1">
+            ${lyricsMode !== "vi" ? `<div class="font-display text-lg sm:text-xl leading-snug">${escapeHtml(line.orig)}</div>` : ""}
+            ${lyricsMode !== "orig" && line.vi ? `<div class="text-sm sm:text-base font-semibold" style="color: var(--accent-3);">${escapeHtml(line.vi)}</div>` : ""}
+          </div>
+          <button type="button" onclick="exportLyricQuotePNG(${idx})" class="o-btn !py-1 !px-2.5 text-[11px] shrink-0" title="Xuất ảnh thẻ Quote Pinterest (.PNG)">📸 Quote</button>
+        </div>
+      `).join("");
+    }
+
+    function syncActiveLyricHighlight(elapsed) {
+      if (activeView !== "lyrics" || !currentLyricsData.length) return;
+      let activeIdx = 0;
+      for (let i = 0; i < currentLyricsData.length; i++) {
+        if (currentLyricsData[i].time <= elapsed + 1.5) activeIdx = i;
+      }
+      document.querySelectorAll(".lyric-line.is-active").forEach(el => el.classList.remove("is-active"));
+      const cur = document.getElementById("lyr-" + activeIdx);
+      if (cur) cur.classList.add("is-active");
+    }
+
+    /* Export Pinterest-grade Bilingual Quote Card (.PNG) */
+    function exportLyricQuotePNG(idx) {
+      const line = currentLyricsData[idx];
+      if (!line || !currentTrack) return;
+      const c = document.createElement("canvas");
+      c.width = 1080; c.height = 1080;
+      const ctx = c.getContext("2d");
+
+      const grad = ctx.createLinearGradient(0, 0, 1080, 1080);
+      grad.addColorStop(0, "#04142B");
+      grad.addColorStop(0.5, "#0B3263");
+      grad.addColorStop(1, "#0B4F5C");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1080, 1080);
+
+      // Soft ambient glow orbs
+      const g1 = ctx.createRadialGradient(220, 220, 10, 220, 220, 420);
+      g1.addColorStop(0, "rgba(56,189,248,0.34)"); g1.addColorStop(1, "rgba(56,189,248,0)");
+      ctx.fillStyle = g1; ctx.fillRect(0, 0, 1080, 1080);
+
+      const g2 = ctx.createRadialGradient(860, 820, 10, 860, 820, 420);
+      g2.addColorStop(0, "rgba(45,212,191,0.30)"); g2.addColorStop(1, "rgba(45,212,191,0)");
+      ctx.fillStyle = g2; ctx.fillRect(0, 0, 1080, 1080);
+
+      // Glass card panel
+      ctx.fillStyle = "rgba(255,255,255,0.09)";
+      ctx.strokeStyle = "rgba(186,230,253,0.38)";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(80, 110, 920, 860, 48);
+      ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = "#38BDF8";
+      ctx.font = "700 24px 'JetBrains Mono', monospace";
+      ctx.fillText("AETHER OCEAN • BILINGUAL LYRICS QUOTE", 140, 200);
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "700 50px 'Newsreader', Georgia, serif";
+      wrapCanvasText(ctx, `“${line.orig}”`, 140, 340, 800, 68);
+
+      if (line.vi && line.vi !== line.orig) {
+        ctx.fillStyle = "#5EEAD4";
+        ctx.font = "600 34px 'Plus Jakarta Sans', sans-serif";
+        wrapCanvasText(ctx, line.vi, 140, 600, 800, 50);
+      }
+
+      ctx.fillStyle = "#E0F2FE";
+      ctx.font = "700 30px 'Space Grotesk', sans-serif";
+      ctx.fillText(currentTrack.title, 140, 845);
+      ctx.fillStyle = "#93C5FD";
+      ctx.font = "600 24px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText(`${currentTrack.artist}  •  Kho Nhạc Nguyễn Đình Vũ`, 140, 892);
+
+      const a = document.createElement("a");
+      a.href = c.toDataURL("image/png");
+      a.download = `Quote_${currentTrack.title.replace(/\s+/g, "_")}.png`;
+      a.click();
+      showToast("📸 Đã tải xuống Thẻ Quote Lyrics (.PNG) chuẩn Pinterest!");
+    }
+
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = String(text).split(" ");
+      let line = "";
+      let curY = y;
+      for (const w of words) {
+        const test = line + w + " ";
+        if (ctx.measureText(test).width > maxWidth && line !== "") {
+          ctx.fillText(line.trim(), x, curY);
+          line = w + " ";
+          curY += lineHeight;
+        } else line = test;
+      }
+      if (line) ctx.fillText(line.trim(), x, curY);
+    }
+
+    /* ========================================================================
+       6. DYNAMIC 8-SCENE OCEAN CINEMA + ORGANIC GLSL CAUSTICS + SOFT BOKEH
+       ======================================================================== */
+    const OCEAN_SCENES = [
+      { name: "Vịnh Sapphire Hoàng Hôn", url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=85" },
+      { name: "Biển Ngọc Maldives", url: "https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&fit=crop&w=1920&q=85" },
+      { name: "Sóng Xanh Đại Dương Sâu", url: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1920&q=85" },
+      { name: "Chân Trời Pastel Mơ Mộng", url: "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1920&q=85" },
+      { name: "Ánh Nắng Xuyên Đáy Biển", url: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1920&q=85" },
+      { name: "Bờ Biển Lam Pha Lê", url: "https://images.unsplash.com/photo-1468581264429-2548ef9eb732?auto=format&fit=crop&w=1920&q=85" },
+      { name: "Bình Minh Trên Vịnh Xanh", url: "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1920&q=85" },
+      { name: "Đêm Trăng Biển Cực Quang", url: "https://images.unsplash.com/photo-1505228395891-9a51e7e86bf6?auto=format&fit=crop&w=1920&q=85" }
+    ];
+
+    let oceanSceneIdx = 0;
+    let oceanLayerToggle = false;
+    let oceanSceneTimer = null;
+
+    function applyOceanScene(idx, notify = false) {
+      oceanSceneIdx = (idx + OCEAN_SCENES.length) % OCEAN_SCENES.length;
+      const sc = OCEAN_SCENES[oceanSceneIdx];
+      const layerA = document.getElementById("oceanSceneA");
+      const layerB = document.getElementById("oceanSceneB");
+      if (!layerA || !layerB) return;
+
+      const incoming = oceanLayerToggle ? layerA : layerB;
+      const outgoing = oceanLayerToggle ? layerB : layerA;
+      oceanLayerToggle = !oceanLayerToggle;
+
+      incoming.style.backgroundImage = `url('${sc.url}')`;
+      incoming.classList.add("is-visible");
+      outgoing.classList.remove("is-visible");
+
+      const lbl = document.getElementById("sceneCycleLabel");
+      if (lbl) lbl.textContent = `🏝️ Cảnh biển ${oceanSceneIdx + 1}/${OCEAN_SCENES.length}`;
+      if (notify) showToast(`🌊 Cảnh biển ${oceanSceneIdx + 1}/8: ${sc.name}`);
+    }
+
+    function nextOceanScene(manual = false) {
+      applyOceanScene(oceanSceneIdx + 1, manual);
+      if (manual) {
+        clearInterval(oceanSceneTimer);
+        oceanSceneTimer = setInterval(() => applyOceanScene(oceanSceneIdx + 1, false), 13000);
+      }
+    }
+
+    function initDynamicOceanScenes() {
+      const layerA = document.getElementById("oceanSceneA");
+      if (layerA) layerA.style.backgroundImage = `url('${OCEAN_SCENES[0].url}')`;
+      OCEAN_SCENES.slice(1, 4).forEach(s => { const im = new Image(); im.src = s.url; });
+
+      window.addEventListener("mousemove", e => {
+        const px = ((e.clientX / window.innerWidth) - 0.5) * -18;
+        const py = ((e.clientY / window.innerHeight) - 0.5) * -14;
+        const tf = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) scale(1.06)`;
+        const a = document.getElementById("oceanSceneA");
+        const b = document.getElementById("oceanSceneB");
+        if (a) a.style.transform = tf;
+        if (b) b.style.transform = tf;
+      });
+
+      clearInterval(oceanSceneTimer);
+      oceanSceneTimer = setInterval(() => applyOceanScene(oceanSceneIdx + 1, false), 13000);
+    }
+
+    /* Organic Liquid Water Caustics GLSL Shader (ZERO Geometric Shapes!) */
+    const SHADER_PALETTES = {
+      sapphire: [0.06, 0.45, 0.88],
+      maldives: [0.15, 0.72, 0.96],
+      dusk:     [0.52, 0.36, 0.92],
+      biolum:   [0.08, 0.82, 0.74],
+      aqua:     [0.14, 0.48, 0.94]
+    };
+
+    function initLiquidCausticsShader() {
+      try {
+        if (typeof THREE === "undefined") return;
+        const canvas = document.getElementById("causticsGL");
+        if (!canvas) return;
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+        const uniforms = {
+          u_time: { value: 0 },
+          u_res: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) },
+          u_color: { value: new THREE.Vector3(...SHADER_PALETTES.sapphire) }
+        };
+
+        const mat = new THREE.ShaderMaterial({
+          transparent: true,
+          uniforms,
+          vertexShader: `void main() { gl_Position = vec4(position, 1.0); }`,
+          fragmentShader: `
+            uniform float u_time;
+            uniform vec2 u_res;
+            uniform vec3 u_color;
+            void main() {
+              vec2 uv = gl_FragCoord.xy / u_res.xy;
+              vec2 p = uv * 3.2;
+              float t = u_time * 0.28;
+              float v = 0.0;
+              v += sin(p.x * 1.4 + t + sin(p.y * 1.6 - t * 0.8));
+              v += sin(p.y * 1.8 - t * 0.9 + cos(p.x * 1.3 + t * 0.7));
+              v += sin((p.x + p.y) * 1.2 + t * 0.6);
+              float shimmer = pow(clamp((v + 3.0) / 6.0, 0.0, 1.0), 3.2);
+              float rays = smoothstep(0.15, 0.95, 1.0 - uv.y) * shimmer * 0.48;
+              gl_FragColor = vec4(u_color * 1.35 + vec3(0.12), rays);
+            }
+          `
+        });
+
+        scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat));
+
+        window._setOceanShaderPalette = (theme) => {
+          const rgb = SHADER_PALETTES[theme] || SHADER_PALETTES.sapphire;
+          uniforms.u_color.value.set(rgb[0], rgb[1], rgb[2]);
+        };
+
+        window.addEventListener("resize", () => {
+          renderer.setSize(window.innerWidth, window.innerHeight);
+          uniforms.u_res.value.set(window.innerWidth, window.innerHeight);
+        });
+
+        function renderLoop(t) {
+          uniforms.u_time.value = t * 0.001;
+          renderer.render(scene, camera);
+          requestAnimationFrame(renderLoop);
+        }
+        requestAnimationFrame(renderLoop);
+      } catch (e) {
+        console.warn("WebGL caustics skipped gracefully:", e);
+      }
+    }
+
+    /* Soft Circular Pearl Bokeh Canvas */
+    function initSoftPearlBokeh() {
+      const c = document.getElementById("bokehCanvas");
+      if (!c) return;
+      const ctx = c.getContext("2d");
+      let w = 0, h = 0;
+      const resize = () => { w = c.width = window.innerWidth; h = c.height = window.innerHeight; };
+      resize();
+      window.addEventListener("resize", resize);
+
+      const orbs = Array.from({ length: 24 }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        r: 4 + Math.random() * 11,
+        vx: (Math.random() - 0.5) * 0.25, vy: -0.14 - Math.random() * 0.25,
+        phase: Math.random() * Math.PI * 2
+      }));
+
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        orbs.forEach(o => {
+          o.x += o.vx; o.y += o.vy; o.phase += 0.015;
+          if (o.y < -30) { o.y = h + 30; o.x = Math.random() * w; }
+          const alpha = 0.14 + 0.12 * Math.sin(o.phase);
+          const g = ctx.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.r * 2.4);
+          g.addColorStop(0, `rgba(186, 236, 255, ${alpha})`);
+          g.addColorStop(1, "rgba(186, 236, 255, 0)");
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(o.x, o.y, o.r * 2.4, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    /* ========================================================================
+       7. UI RENDERERS (HOME, COVERFLOW, MOOD ROULETTE, VAULT, ARENA, TASTE)
+       ======================================================================== */
+    function switchView(view) {
+      activeView = view;
+      document.querySelectorAll(".view-section").forEach(el => el.classList.remove("active"));
+      const target = document.getElementById("view-" + view);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll(".nav-pill").forEach(btn => {
+        const active = btn.dataset.view === view;
+        btn.style.background = active ? "var(--btn-grad)" : "transparent";
+        btn.style.color = active ? "#fff" : "var(--text-secondary)";
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (view === "lyrics") loadLyricsForTrack(currentTrack);
+      if (view === "arena") renderArena();
+      if (view === "taste") renderTasteView();
+    }
+
+    function setTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      document.querySelectorAll(".th-dot").forEach(btn => {
+        const active = btn.dataset.th === theme;
+        btn.style.background = active ? "var(--btn-grad)" : "transparent";
+        btn.style.color = active ? "#fff" : "var(--text-muted)";
+      });
+      const themeSceneMap = { sapphire: 0, maldives: 1, dusk: 3, biolum: 2, aqua: 4 };
+      if (themeSceneMap[theme] !== undefined) applyOceanScene(themeSceneMap[theme], false);
+      if (window._setOceanShaderPalette) window._setOceanShaderPalette(theme);
+    }
+
+    function renderStats() {
+      const all = getAllTracks();
+      const filledCount = playlists.filter(p => p.tracks.length > 0).length;
+      const artistSet = new Set();
+      all.forEach(t => (t.artist || "").split(",").forEach(a => { if (a.trim()) artistSet.add(a.trim().toLowerCase()); }));
+
+      document.getElementById("statTotalTracks").textContent = all.length;
+      document.getElementById("statFilledPlaylists").textContent = `${filledCount}/8`;
+      document.getElementById("statArtists").textContent = artistSet.size;
+      document.getElementById("statLoved").textContent = lovedIds.size;
+      document.getElementById("globalVaultStatus").textContent = all.length
+        ? `Đang mở ${all.length} bài thật từ ${filledCount}/8 playlist chính chủ • 0 bài ngoài lề`
+        : "Đã sẵn sàng 8 Playlist Exportify • Kéo thả 8 tệp CSV để nạp 100% bài thật";
+
+      const slotsHtml = playlists.map(p => {
+        const ok = p.tracks.length > 0;
+        return `
+          <div class="px-2.5 py-1.5 rounded-xl flex items-center justify-between gap-1.5 text-[11px] font-bold border" style="background: ${ok ? 'rgba(45,212,191,0.14)' : 'var(--surface-soft)'}; border-color: ${ok ? 'rgba(45,212,191,0.38)' : 'var(--glass-border)'};">
+            <span class="truncate">${escapeHtml(p.name)}</span>
+            <span class="font-mono-tech shrink-0" style="color:${ok ? 'var(--accent-3)' : 'var(--text-muted)'};">${ok ? p.tracks.length + ' ✓' : 'CSV'}</span>
+          </div>`;
+      }).join("");
+      document.getElementById("eightSlotsStatusGrid").innerHTML = slotsHtml;
+    }
+
+    function renderHeroNowCard() {
+      const box = document.getElementById("heroNowCard");
+      if (!currentTrack) {
+        box.innerHTML = `
+          <div class="w-14 h-14 rounded-2xl overflow-hidden shrink-0 border" style="border-color: var(--glass-border-strong);">
+            <img src="${playlists[1].cover}" class="w-full h-full object-cover">
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="font-mono-tech text-[10px] font-extrabold uppercase" style="color: var(--accent-1);">SẴN SÀNG PHÁT NHẠC THẬT</div>
+            <div class="font-display font-bold text-base truncate">Nghe thử 60s Cao trào • Bridge</div>
+            <div class="text-xs font-semibold truncate" style="color: var(--text-muted);">Hỗ trợ Slowed / Sped-Up • YouTube Full</div>
+          </div>
+          <button type="button" onclick="playRandomFromVault()" class="o-btn o-btn-primary !px-4 !py-2 text-xs shrink-0">▶ Phát</button>
+        `;
+        return;
+      }
+      box.innerHTML = `
+        <div class="w-14 h-14 rounded-2xl overflow-hidden shrink-0 border" style="border-color: var(--glass-border-strong);">
+          <img src="${currentTrack.art || currentTrack.plCover || FALLBACK_ART(currentTrack.title)}" class="w-full h-full object-cover">
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-2">
+            ${isPlaying ? '<span class="eq-bars"><span></span><span></span><span></span></span>' : ''}
+            <span class="font-mono-tech text-[10px] font-extrabold uppercase" style="color: var(--accent-3);">ĐANG PHÁT • ${escapeHtml(currentTrack.plName || "")}</span>
+          </div>
+          <div class="font-display font-bold text-base truncate">${escapeHtml(currentTrack.title)}</div>
+          <div class="text-xs font-semibold truncate" style="color: var(--text-muted);">${escapeHtml(currentTrack.artist)}</div>
+        </div>
+        <button type="button" onclick="switchView('lyrics')" class="o-btn !px-3.5 !py-2 text-xs shrink-0">✨ Lyrics</button>
+      `;
+    }
+
+    /* 3D Coverflow Stage */
+    function renderCoverflow() {
+      const stage = document.getElementById("coverflowStage");
+      const n = playlists.length;
+      document.getElementById("cfCounter").textContent = `${cfIndex + 1} / ${n}`;
+      stage.innerHTML = playlists.map((pl, i) => {
+        let diff = i - cfIndex;
+        if (diff > n / 2) diff -= n;
+        if (diff < -n / 2) diff += n;
+        const abs = Math.abs(diff);
+        const x = diff * 185;
+        const z = -abs * 145;
+        const rotY = diff * -34;
+        const scale = abs === 0 ? 1.05 : Math.max(0.68, 1 - abs * 0.14);
+        const opacity = abs > 3 ? 0 : Math.max(0.28, 1 - abs * 0.24);
+
+        return `
+          <div onclick="${abs === 0 ? `openPlaylistVault('${pl.id}')` : `cfIndex=${i};renderCoverflow()`}" class="cf-card" style="transform: translateX(${x}px) translateZ(${z}px) rotateY(${rotY}deg) scale(${scale}); opacity:${opacity}; z-index:${20 - abs};">
+            <img src="${pl.cover}" alt="${escapeHtml(pl.name)}" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/88 via-black/25 to-transparent"></div>
+            <div class="absolute top-3 left-3 right-3 flex items-center justify-between">
+              <span class="font-mono-tech text-[10px] font-extrabold px-2.5 py-0.5 rounded-full text-white backdrop-blur-md" style="background: rgba(4,16,36,0.68);">${pl.vibeTag}</span>
+              <span class="font-mono-tech text-[10px] font-extrabold px-2.5 py-0.5 rounded-full text-white" style="background:${pl.accent};">${pl.tracks.length} bài</span>
+            </div>
+            <div class="absolute bottom-4 left-4 right-4 text-white">
+              <h3 class="font-display text-xl sm:text-2xl leading-tight">${escapeHtml(pl.name)}</h3>
+              <p class="text-[11px] opacity-85 font-semibold mt-1 line-clamp-2">${escapeHtml(pl.subtitle)}</p>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const cur = playlists[cfIndex];
+      document.getElementById("coverflowCaption").innerHTML = `
+        <div class="font-display text-2xl">${escapeHtml(cur.name)}</div>
+        <div class="text-xs sm:text-sm font-medium max-w-xl mx-auto" style="color: var(--text-secondary);">${escapeHtml(cur.desc)}</div>
+      `;
+    }
+
+    function moveCoverflow(delta) {
+      cfIndex = (cfIndex + delta + playlists.length) % playlists.length;
+      renderCoverflow();
+    }
+    function openActiveCoverflowPlaylist() { openPlaylistVault(playlists[cfIndex].id); }
+
+    /* Ocean Vibe Mood Roulette */
+    const MOODS = [
+      { key: "all", label: "🌊 Bất kỳ bài nào của Vũ" },
+      { key: "lovesick", label: "☀️ Tình Đầu Mùa Hạ" },
+      { key: "melancholy", label: "❄️ Tình Cuối Mùa Đông" },
+      { key: "chill", label: "✨ Chill & Thư giãn" },
+      { key: "energy", label: "⚡ Remix & Bùng nổ" },
+      { key: "east", label: "🎧 Nhạc Hoa – Nhật" },
+      { key: "kpop", label: "💝 BlackPink Iconic" }
+    ];
+
+    function spinMoodRoulette(key = "all") {
+      activeMoodKey = key;
+      document.getElementById("moodBtnRow").innerHTML = MOODS.map(m => {
+        const active = m.key === activeMoodKey;
+        return `<button type="button" onclick="spinMoodRoulette('${m.key}')" class="o-btn !py-1.5 !px-3.5 text-xs" style="${active ? 'background: var(--btn-grad); color:#fff; border-color:transparent;' : ''}">${m.label}</button>`;
+      }).join("");
+
+      const all = getAllTracks();
+      let pool = key === "all" ? all : all.filter(t => {
+        const pl = playlists.find(p => p.id === t.plId);
+        return pl && pl.mood === key;
+      });
+      if (!pool.length) pool = all;
+
+      const card = document.getElementById("moodRouletteCard");
+      if (!pool.length) {
+        card.innerHTML = `<div class="p-5 rounded-2xl border flex flex-wrap items-center justify-between gap-3" style="background: var(--surface-soft); border-color: var(--glass-border);">
+          <div>
+            <div class="font-heading text-base">Kho nhạc đang chờ nạp 8 tệp Exportify (.CSV) của Vũ</div>
+            <div class="text-xs font-semibold mt-0.5" style="color: var(--text-muted);">Cam kết 0 bài ngoài lề — nạp 8 tệp CSV xong vòng quay sẽ rút 100% bài thật của bạn!</div>
+          </div>
+          <button type="button" onclick="openImportModal()" class="o-btn o-btn-primary text-xs">📂 Nạp 8 tệp CSV ngay</button>
+        </div>`;
+        return;
+      }
+
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      window._roulettePick = pick;
+      card.innerHTML = `
+        <div class="p-4 sm:p-5 rounded-[24px] border flex flex-wrap items-center justify-between gap-4" style="background: var(--surface-soft); border-color: var(--glass-border-strong);">
+          <div class="flex items-center gap-4 min-w-0 flex-1">
+            <img data-tid="${pick.id}" src="${pick.art || pick.plCover || FALLBACK_ART(pick.title)}" class="w-16 h-16 rounded-2xl object-cover shrink-0 shadow-lg">
+            <div class="min-w-0">
+              <span class="font-mono-tech text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full" style="background: rgba(56,189,248,0.18); color: var(--accent-1);">GỢI Ý CHÍNH CHỦ • ${escapeHtml(pick.plName)}</span>
+              <div class="font-display text-xl sm:text-2xl truncate mt-1">${escapeHtml(pick.title)}</div>
+              <div class="text-xs sm:text-sm font-bold truncate" style="color: var(--text-secondary);">${escapeHtml(pick.artist)}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="playTrackObject(window._roulettePick)" class="o-btn o-btn-primary text-xs">▶ Nghe 60s Cao trào</button>
+            <button type="button" onclick="openTrackOnYouTube('${escapeHtml(pick.title)}','${escapeHtml(pick.artist)}')" class="o-btn text-xs">YouTube Full</button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* Home 8 Playlist Cards with 3D Tilt */
+    function renderHomePlaylists() {
+      document.getElementById("homePlaylistGrid").innerHTML = playlists.map(pl => `
+        <article onclick="openPlaylistVault('${pl.id}')" class="tilt-3d glass-3d prism-rim rounded-[26px] p-3.5 cursor-pointer flex flex-col justify-between gap-3 hover:-translate-y-1.5">
+          <div>
+            <div class="relative h-44 rounded-[20px] overflow-hidden mb-3">
+              <img src="${pl.cover}" alt="${escapeHtml(pl.name)}" class="w-full h-full object-cover transition-transform duration-700 hover:scale-105">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/82 via-black/15 to-transparent"></div>
+              <span class="absolute top-2.5 left-2.5 font-mono-tech text-[10px] font-extrabold px-2.5 py-0.5 rounded-full text-white backdrop-blur-md" style="background: rgba(4,16,36,0.68);">${pl.vibeTag}</span>
+              <span class="absolute top-2.5 right-2.5 font-mono-tech text-[11px] font-extrabold px-2.5 py-0.5 rounded-full text-white" style="background:${pl.accent};">${pl.tracks.length} bài</span>
+              <div class="absolute bottom-3 left-3.5 right-3.5 text-white">
+                <h3 class="font-display text-xl leading-tight">${escapeHtml(pl.name)}</h3>
+              </div>
+            </div>
+            <p class="text-xs font-medium leading-relaxed px-1" style="color: var(--text-secondary);">${escapeHtml(pl.desc)}</p>
+          </div>
+          <div class="px-1 pt-2 border-t flex items-center justify-between text-xs font-bold" style="border-color: var(--glass-border);">
+            <span class="font-mono-tech text-[10px] truncate max-w-[140px]" style="color: var(--text-muted);">${escapeHtml(pl.csvHint)}</span>
+            <span style="color: var(--accent-1);">Mở kho &rarr;</span>
+          </div>
+        </article>
+      `).join("");
+      attach3DTilt();
+    }
+
+    function attach3DTilt() {
+      document.querySelectorAll(".tilt-3d").forEach(card => {
+        card.onmousemove = (e) => {
+          const r = card.getBoundingClientRect();
+          const x = ((e.clientX - r.left) / r.width - 0.5) * 10;
+          const y = ((e.clientY - r.top) / r.height - 0.5) * -10;
+          card.style.transform = `perspective(900px) rotateX(${y.toFixed(1)}deg) rotateY(${x.toFixed(1)}deg) translateY(-4px)`;
+        };
+        card.onmouseleave = () => { card.style.transform = ""; };
+      });
+    }
+
+    /* VIEW 2: VAULT RENDERER */
+    function openPlaylistVault(plId) {
+      activePlId = plId;
+      switchView("vault");
+      renderVaultView();
+      hydrateVisibleArtwork();
+    }
+
+    function getFilteredVaultTracks() {
+      const q = (document.getElementById("vaultSearchInput")?.value || "").trim().toLowerCase();
+      let list = activePlId === "all"
+        ? getAllTracks()
+        : (playlists.find(p => p.id === activePlId)?.tracks || []).map(t => {
+            const pl = playlists.find(p => p.id === activePlId);
+            return { ...t, plId: pl.id, plName: pl.name, plAccent: pl.accent, plCover: pl.cover };
+          });
+      if (vaultLovedOnly) list = list.filter(t => lovedIds.has(t.id));
+      if (q) {
+        list = list.filter(t =>
+          t.title.toLowerCase().includes(q) ||
+          t.artist.toLowerCase().includes(q) ||
+          (t.album || "").toLowerCase().includes(q)
+        );
+      }
+      return list;
+    }
+
+    function toggleVaultLovedFilter() {
+      vaultLovedOnly = !vaultLovedOnly;
+      const btn = document.getElementById("vaultLovedFilterBtn");
+      btn.style.background = vaultLovedOnly ? "linear-gradient(135deg,#E11D48,#BE123C)" : "";
+      btn.style.color = vaultLovedOnly ? "#fff" : "";
+      renderVaultTracks();
+    }
+
+    function renderVaultView() {
+      const allCount = getAllTracks().length;
+      const pills = [
+        { id: "all", label: `Tất cả 8 Playlist (${allCount})` },
+        ...playlists.map(p => ({ id: p.id, label: `${p.name} (${p.tracks.length})` }))
+      ];
+      document.getElementById("vaultPlaylistTabs").innerHTML = pills.map(p => {
+        const active = p.id === activePlId;
+        return `<button type="button" onclick="activePlId='${p.id}';renderVaultView();hydrateVisibleArtwork()" class="o-btn !py-1.5 !px-3.5 text-xs" style="${active ? 'background: var(--btn-grad); color:#fff; border-color:transparent;' : ''}">${escapeHtml(p.label)}</button>`;
+      }).join("");
+
+      const banner = document.getElementById("vaultBanner");
+      if (activePlId === "all") {
+        banner.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <span class="font-mono-tech text-xs font-extrabold uppercase" style="color: var(--accent-1);">COMPLETE 8-PLAYLIST ARCHIVE</span>
+              <h3 class="font-display text-3xl sm:text-4xl">Trọn Bộ 8 Danh Sách Phát Của Nguyễn Đình Vũ</h3>
+              <p class="text-sm font-medium" style="color: var(--text-secondary);">Hiển thị toàn bộ ${allCount} bài thật đã nạp — tuyệt đối không có bài gợi ý bên ngoài hay liên kết tài khoản cá nhân.</p>
+            </div>
+            <button type="button" onclick="openImportModal()" class="o-btn o-btn-primary text-xs sm:text-sm">📂 Nạp / Cập nhật 8 CSV</button>
+          </div>`;
+      } else {
+        const pl = playlists.find(p => p.id === activePlId);
+        banner.innerHTML = `
+          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5">
+            <img src="${pl.cover}" alt="${escapeHtml(pl.name)}" class="w-28 h-28 sm:w-32 sm:h-32 rounded-[22px] object-cover shadow-2xl shrink-0 border" style="border-color: var(--glass-border-strong);">
+            <div class="space-y-2 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono-tech text-[11px] font-extrabold px-2.5 py-0.5 rounded-full text-white" style="background:${pl.accent};">${pl.vibeTag}</span>
+                <span class="font-mono-tech text-xs font-bold" style="color: var(--text-muted);">Khớp tệp: ${escapeHtml(pl.csvHint)}</span>
+              </div>
+              <h3 class="font-display text-3xl sm:text-4xl leading-tight">${escapeHtml(pl.name)}</h3>
+              <p class="text-sm font-medium" style="color: var(--text-secondary);">${escapeHtml(pl.desc)}</p>
+            </div>
+          </div>`;
+      }
+      renderVaultTracks();
+    }
+
+    function renderVaultTracks() {
+      const list = getFilteredVaultTracks();
+      document.getElementById("vaultCountLabel").textContent = `${list.length} bài`;
+      const container = document.getElementById("vaultTrackList");
+
+      if (!list.length) {
+        container.innerHTML = `
+          <div class="glass-3d rounded-[28px] p-10 text-center space-y-4">
+            <div class="text-4xl">📂🌊</div>
+            <h3 class="font-heading text-2xl">Danh sách này chưa có bài hát nào</h3>
+            <p class="text-sm font-medium max-w-md mx-auto" style="color: var(--text-secondary);">
+              Để tôn trọng đúng nguyên tắc <strong>không tự thêm bài ngoài lề</strong>, hãy kéo thả hoặc chọn 8 tệp Exportify (.CSV) từ máy của Vũ để hiển thị 100% bài thật tại đây!
+            </p>
+            <button type="button" onclick="openImportModal()" class="o-btn o-btn-primary text-sm">📂 Chọn 8 tệp Exportify (.CSV)</button>
+          </div>`;
+        return;
+      }
+
+      window._vaultRenderedList = list;
+      container.innerHTML = list.map((t, idx) => {
+        const active = currentTrack && currentTrack.id === t.id;
+        const loved = lovedIds.has(t.id);
+        return `
+          <div class="glass-3d rounded-[20px] px-3.5 py-2.5 flex items-center justify-between gap-3 transition-all hover:-translate-y-0.5" style="${active ? 'border-color: var(--accent-1); background: var(--surface-soft);' : ''}">
+            <div class="flex items-center gap-3 min-w-0 flex-1 cursor-pointer" onclick="playTrackObject(window._vaultRenderedList[${idx}], window._vaultRenderedList)">
+              <div class="w-7 text-center font-mono-tech text-xs font-bold shrink-0" style="color:${active ? 'var(--accent-1)' : 'var(--text-muted)'};">
+                ${active && isPlaying ? '<span class="eq-bars"><span></span><span></span><span></span></span>' : (idx + 1)}
+              </div>
+              <img data-tid="${t.id}" src="${t.art || t.plCover || FALLBACK_ART(t.title)}" loading="lazy" alt="${escapeHtml(t.title)}" class="w-12 h-12 rounded-xl object-cover shrink-0 shadow">
+              <div class="min-w-0 flex-1">
+                <div class="font-display font-bold text-sm sm:text-base truncate" style="color:${active ? 'var(--accent-1)' : 'var(--text-primary)'};">${escapeHtml(t.title)}</div>
+                <div class="flex items-center gap-2 text-xs font-semibold truncate" style="color: var(--text-secondary);">
+                  <span class="hover:underline" onclick="event.stopPropagation();openArtistModal('${escapeHtml(t.artist)}')">${escapeHtml(t.artist)}</span>
+                  <span class="opacity-40 hidden sm:inline">•</span>
+                  <span class="hidden sm:inline truncate" style="color: var(--text-muted);">${escapeHtml(t.plName)}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+              <span class="font-mono-tech text-xs font-bold hidden md:inline mr-1" style="color: var(--text-muted);">${escapeHtml(t.duration)}</span>
+              <button type="button" onclick="toggleLoveTrack('${t.id}')" class="w-8 h-8 rounded-full flex items-center justify-center text-sm" style="background: var(--surface-soft); color:${loved ? '#FB7185' : 'var(--text-muted)'};">${loved ? '♥' : '♡'}</button>
+              <button type="button" onclick="playTrackObject(window._vaultRenderedList[${idx}], window._vaultRenderedList);switchView('lyrics')" class="o-btn !py-1.5 !px-2.5 text-[11px] hidden sm:inline-flex" title="Xem lời dịch Việt">✨ Lyrics</button>
+              <button type="button" onclick="openTrackOnYouTube('${escapeHtml(t.title)}','${escapeHtml(t.artist)}')" class="o-btn !py-1.5 !px-2.5 text-[11px]" title="Nghe trọn bài trên YouTube">▶ YT</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("vaultSearchInput").addEventListener("input", renderVaultTracks);
+
+    /* VIEW 4: 1V1 MUSIC WORLD CUP ARENA */
+    let arenaPool = [], arenaNext = [], arenaIdx = 0, arenaRoundTitle = "VÒNG TỨ KẾT";
+    function initArenaBracket() {
+      const all = getAllTracks();
+      if (all.length < 4) {
+        arenaPool = [];
+        renderArena();
+        return;
+      }
+      const shuf = [...all].sort(() => Math.random() - 0.5);
+      arenaPool = shuf.length >= 8 ? shuf.slice(0, 8) : shuf.slice(0, 4);
+      arenaNext = []; arenaIdx = 0;
+      arenaRoundTitle = arenaPool.length === 8 ? "VÒNG TỨ KẾT (TOP 8)" : "VÒNG BÁN KẾT (TOP 4)";
+      renderArena();
+    }
+
+    function renderArena() {
+      const stage = document.getElementById("arenaStage");
+      const all = getAllTracks();
+      if (all.length < 4) {
+        stage.innerHTML = `<div class="text-center py-10 space-y-4">
+          <div class="text-4xl">🏆🌊</div>
+          <h3 class="font-heading text-2xl">Cần ít nhất 4 bài thật trong kho để mở Đấu Trường 1v1</h3>
+          <p class="text-sm font-medium" style="color: var(--text-secondary);">Hãy nạp 8 tệp Exportify (.CSV) của Vũ để bắt đầu chọn Quán Quân từ chính kho nhạc thật!</p>
+          <button type="button" onclick="openImportModal()" class="o-btn o-btn-primary text-sm">📂 Nạp 8 tệp CSV ngay</button>
+        </div>`;
+        return;
+      }
+      if (!arenaPool.length) { initArenaBracket(); return; }
+
+      if (arenaPool.length === 1) {
+        const champ = arenaPool[0];
+        window._arenaChamp = champ;
+        stage.innerHTML = `
+          <div class="text-center max-w-md mx-auto py-4 space-y-4">
+            <span class="font-mono-tech text-xs font-extrabold px-4 py-1.5 rounded-full text-white inline-block" style="background: linear-gradient(135deg,#F59E0B,#D97706);">👑 QUÁN QUÂN HỢP GU VỚI BẠN</span>
+            <div class="w-56 h-56 mx-auto rounded-[28px] overflow-hidden shadow-2xl border-2" style="border-color: var(--accent-gold);">
+              <img src="${champ.art || champ.plCover || FALLBACK_ART(champ.title)}" class="w-full h-full object-cover">
+            </div>
+            <h3 class="font-display text-3xl sm:text-4xl">${escapeHtml(champ.title)}</h3>
+            <p class="text-sm font-bold" style="color: var(--accent-1);">${escapeHtml(champ.artist)} • ${escapeHtml(champ.plName)}</p>
+            <div class="flex justify-center gap-2.5 pt-2">
+              <button type="button" onclick="playTrackObject(window._arenaChamp)" class="o-btn o-btn-primary text-xs">▶ Nghe 60s Cao trào</button>
+              <button type="button" onclick="initArenaBracket()" class="o-btn text-xs">Đấu giải mới</button>
+            </div>
+          </div>`;
+        return;
+      }
+
+      const t1 = arenaPool[arenaIdx * 2];
+      const t2 = arenaPool[arenaIdx * 2 + 1];
+      window._arenaPair = [t1, t2];
+
+      stage.innerHTML = `
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-6">
+          <span class="font-mono-tech text-xs font-extrabold px-3 py-1 rounded-full" style="background: rgba(251,191,36,0.16); color: var(--accent-gold);">${arenaRoundTitle} • TRẬN ${arenaIdx + 1}/${arenaPool.length / 2}</span>
+          <span class="text-xs font-bold" style="color: var(--text-muted);">Nghe thử 60s rồi chọn bài xứng đáng đi tiếp</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-11 gap-5 items-center">
+          ${[t1, t2].map((t, side) => `
+            <div class="md:col-span-5 glass-3d rounded-[26px] p-4 space-y-3.5 border-2 border-transparent hover:border-[#38BDF8] transition-all">
+              <div class="relative h-56 rounded-[20px] overflow-hidden">
+                <img src="${t.art || t.plCover || FALLBACK_ART(t.title)}" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/82 via-transparent to-transparent"></div>
+                <span class="absolute top-3 left-3 font-mono-tech text-[10px] font-extrabold px-2.5 py-0.5 rounded-full text-white" style="background:${t.plAccent};">${escapeHtml(t.plName)}</span>
+                <div class="absolute bottom-3 left-3.5 right-3.5 text-white">
+                  <h4 class="font-display text-2xl leading-tight">${escapeHtml(t.title)}</h4>
+                  <div class="text-xs font-bold opacity-90 mt-0.5">${escapeHtml(t.artist)}</div>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <button type="button" onclick="playTrackObject(window._arenaPair[${side}])" class="o-btn text-xs flex-1">▶ Nghe 60s</button>
+                <button type="button" onclick="pickArenaWinner(${side})" class="o-btn o-btn-primary text-xs flex-1">Chọn bài này &rarr;</button>
+              </div>
+            </div>
+          `).join(`<div class="md:col-span-1 flex justify-center"><span class="w-12 h-12 rounded-full flex items-center justify-center font-mono-tech font-extrabold text-sm text-white shadow-xl" style="background: var(--btn-grad);">VS</span></div>`)}
+        </div>`;
+    }
+
+    function pickArenaWinner(side) {
+      arenaNext.push(arenaPool[arenaIdx * 2 + side]);
+      arenaIdx++;
+      if (arenaIdx >= arenaPool.length / 2) {
+        arenaPool = arenaNext; arenaNext = []; arenaIdx = 0;
+        if (arenaPool.length === 4) arenaRoundTitle = "VÒNG BÁN KẾT (TOP 4)";
+        else if (arenaPool.length === 2) arenaRoundTitle = "TRẬN CHUNG KẾT 🏆";
+      }
+      renderArena();
+    }
+
+    /* VIEW 5: SONIC DNA & 3D HOLOGRAM TASTE PASSPORT */
+    function renderTasteView() {
+      const all = getAllTracks();
+      const maxPl = Math.max(1, ...playlists.map(p => p.tracks.length));
+
+      document.getElementById("tastePlaylistBars").innerHTML = playlists.map(pl => `
+        <div class="space-y-1">
+          <div class="flex justify-between text-xs font-bold">
+            <span>${escapeHtml(pl.name)}</span>
+            <span class="font-mono-tech" style="color:${pl.accent};">${pl.tracks.length} bài</span>
+          </div>
+          <div class="h-2.5 rounded-full overflow-hidden" style="background: var(--surface-soft);">
+            <div class="h-full rounded-full transition-all duration-500" style="width:${(pl.tracks.length / maxPl) * 100}%; background:${pl.accent};"></div>
+          </div>
+        </div>
+      `).join("");
+
+      const artistCounts = new Map();
+      all.forEach(t => {
+        (t.artist || "").split(",").forEach(a => {
+          const clean = a.trim();
+          if (clean) artistCounts.set(clean, (artistCounts.get(clean) || 0) + 1);
+        });
+      });
+      const topArtists = [...artistCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 14);
+      document.getElementById("tasteTopArtists").innerHTML = topArtists.length
+        ? topArtists.map(([name, cnt]) => `<button type="button" onclick="openArtistModal('${escapeHtml(name)}')" class="o-btn !py-1.5 !px-3.5 text-xs">${escapeHtml(name)} <span class="font-mono-tech opacity-75">(${cnt})</span></button>`).join("")
+        : `<span class="text-xs font-semibold" style="color: var(--text-muted);">Nạp 8 tệp Exportify CSV để tự động thống kê Top Nghệ Sĩ của Vũ!</span>`;
+
+      renderHologramPassport();
+    }
+
+    function renderHologramPassport() {
+      const visitor = (document.getElementById("visitorNameInput")?.value || "").trim() || "Khách Ghé Thăm";
+      const all = getAllTracks();
+      const compat = lovedIds.size > 0 ? Math.min(99, 78 + lovedIds.size * 4) : 88;
+      const topPl = [...playlists].sort((a, b) => b.tracks.length - a.tracks.length)[0];
+
+      document.getElementById("hologramCardPreview").innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="font-mono-tech text-[10px] font-extrabold tracking-widest opacity-85">AETHER OCEAN PASSPORT</span>
+          <span class="font-mono-tech text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-white/20">${compat}% HỢP GU</span>
+        </div>
+        <div>
+          <div class="text-xs opacity-80">Chủ nhân thẻ</div>
+          <div class="font-display text-3xl leading-tight">${escapeHtml(visitor)}</div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 text-xs pt-2 border-t border-white/20">
+          <div><div class="opacity-75">Kho nhạc Vũ</div><div class="font-mono-tech font-extrabold text-sm">${all.length} bài thật</div></div>
+          <div><div class="opacity-75">Bài bạn thả tim</div><div class="font-mono-tech font-extrabold text-sm">♥ ${lovedIds.size} bài</div></div>
+        </div>
+        <div class="text-xs opacity-90 pt-1">Vũ trụ nổi bật: <strong>${escapeHtml(topPl.name)}</strong></div>
+      `;
+      attach3DTilt();
+    }
+    document.getElementById("visitorNameInput").addEventListener("input", renderHologramPassport);
+
+    function copyTasteSummary() {
+      const visitor = (document.getElementById("visitorNameInput")?.value || "").trim() || "Mình";
+      const compat = lovedIds.size > 0 ? Math.min(99, 78 + lovedIds.size * 4) : 88;
+      copyTextSafe(`🌊 AETHER OCEAN PASSPORT — ${visitor} hợp gu nhạc với Nguyễn Đình Vũ tới ${compat}% (đã thả tim ${lovedIds.size} bài thật trong kho 8 playlist)!`, "Đã sao chép kết quả hợp gu gửi cho Vũ!");
+    }
+
+    function downloadPassportPNG() {
+      const visitor = (document.getElementById("visitorNameInput")?.value || "").trim() || "Khách Ghé Thăm";
+      const compat = lovedIds.size > 0 ? Math.min(99, 78 + lovedIds.size * 4) : 88;
+      const c = document.createElement("canvas");
+      c.width = 960; c.height = 560;
+      const ctx = c.getContext("2d");
+      const g = ctx.createLinearGradient(0, 0, 960, 560);
+      g.addColorStop(0, "#0369A1"); g.addColorStop(0.5, "#1E3A8A"); g.addColorStop(1, "#0F766E");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 960, 560);
+      ctx.strokeStyle = "rgba(255,255,255,0.45)"; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.roundRect(40, 40, 880, 480, 36); ctx.stroke();
+
+      ctx.fillStyle = "#BAE6FD"; ctx.font = "700 22px 'JetBrains Mono', monospace";
+      ctx.fillText("AETHER OCEAN • SONIC COMPATIBILITY PASSPORT", 85, 115);
+      ctx.fillStyle = "#FFFFFF"; ctx.font = "700 56px 'Newsreader', Georgia, serif";
+      ctx.fillText(visitor, 85, 225);
+      ctx.fillStyle = "#5EEAD4"; ctx.font = "800 68px 'Space Grotesk', sans-serif";
+      ctx.fillText(`${compat}% HỢP GU`, 85, 330);
+      ctx.fillStyle = "#E0F2FE"; ctx.font = "600 26px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText(`Kho Nhạc Chính Chủ Nguyễn Đình Vũ • ${getAllTracks().length} bài thật • ♥ ${lovedIds.size} bài yêu thích`, 85, 445);
+
+      const a = document.createElement("a");
+      a.href = c.toDataURL("image/png");
+      a.download = `TheHopGu_${visitor.replace(/\s+/g, "_")}.png`;
+      a.click();
+      showToast("📸 Đã tải xuống Thẻ 3D Hợp Gu (.PNG)!");
+    }
+
+    /* ========================================================================
+       8. MODALS (IMPORT MANAGER, ARTIST DRAWER, COMMAND PALETTE)
+       ======================================================================== */
+    function openImportModal() {
+      renderImportModal();
+      const m = document.getElementById("importModal");
+      m.classList.remove("hidden"); m.classList.add("flex");
+    }
+    function closeImportModal() {
+      const m = document.getElementById("importModal");
+      m.classList.add("hidden"); m.classList.remove("flex");
+    }
+    function renderImportModal() {
+      document.getElementById("modalEightChecklist").innerHTML = playlists.map(pl => {
+        const ok = pl.tracks.length > 0;
+        return `
+          <div class="p-3 rounded-2xl border flex items-center justify-between gap-2" style="background: var(--surface-soft); border-color: ${ok ? 'rgba(45,212,191,0.45)' : 'var(--glass-border)'};">
+            <div class="min-w-0">
+              <div class="font-bold text-xs sm:text-sm truncate">${escapeHtml(pl.name)}</div>
+              <div class="font-mono-tech text-[10px] truncate" style="color: var(--text-muted);">${escapeHtml(pl.csvHint)}</div>
+            </div>
+            <span class="font-mono-tech text-xs font-extrabold px-2.5 py-1 rounded-full shrink-0" style="background: ${ok ? 'rgba(45,212,191,0.18)' : 'rgba(148,163,184,0.16)'}; color:${ok ? 'var(--accent-3)' : 'var(--text-muted)'};">${pl.tracks.length} bài</span>
+          </div>`;
+      }).join("");
+      document.getElementById("pasteTargetPl").innerHTML = playlists.map(p => `<option value="${p.id}">${escapeHtml(p.name)}</option>`).join("");
+    }
+    document.getElementById("importModal").addEventListener("click", e => { if (e.target.id === "importModal") closeImportModal(); });
+
+    /* Artist Modal */
+    function openArtistModal(artistName) {
+      const primary = artistName.split(",")[0].trim().toLowerCase();
+      const songs = getAllTracks().filter(t => t.artist.toLowerCase().includes(primary));
+      window._artistSongs = songs;
+      document.getElementById("artistModalBody").innerHTML = `
+        <div class="flex items-start justify-between gap-3 border-b pb-3" style="border-color: var(--glass-border);">
+          <div>
+            <span class="font-mono-tech text-[10px] font-extrabold uppercase" style="color: var(--accent-3);">HỒ SƠ NGHỆ SĨ TRONG KHO VŨ</span>
+            <h3 class="font-display text-3xl mt-1">${escapeHtml(artistName)}</h3>
+            <p class="text-xs font-bold mt-0.5" style="color: var(--text-muted);">Xuất hiện trong ${songs.length} bài hát</p>
+          </div>
+          <button type="button" onclick="closeArtistModal()" class="o-btn !px-3 !py-1 text-lg">&times;</button>
+        </div>
+        <div class="space-y-2">
+          ${songs.map((t, i) => `
+            <div onclick="closeArtistModal();playTrackObject(window._artistSongs[${i}], window._artistSongs)" class="p-3 rounded-2xl border cursor-pointer flex items-center justify-between gap-3 hover:bg-white/10" style="border-color: var(--glass-border);">
+              <div class="min-w-0">
+                <div class="font-display font-bold text-sm truncate">${escapeHtml(t.title)}</div>
+                <div class="text-xs" style="color: var(--text-muted);">${escapeHtml(t.plName)}</div>
+              </div>
+              <span class="font-mono-tech text-xs font-bold" style="color: var(--accent-1);">▶ Phát</span>
+            </div>
+          `).join("")}
+        </div>`;
+      const m = document.getElementById("artistModal");
+      m.classList.remove("hidden"); m.classList.add("flex");
+    }
+    function closeArtistModal() {
+      const m = document.getElementById("artistModal");
+      m.classList.add("hidden"); m.classList.remove("flex");
+    }
+    document.getElementById("artistModal").addEventListener("click", e => { if (e.target.id === "artistModal") closeArtistModal(); });
+
+    /* Command Palette (Ctrl+K) */
+    function openCmdPalette() {
+      const m = document.getElementById("cmdModal");
+      const inp = document.getElementById("cmdInput");
+      m.classList.remove("hidden"); m.classList.add("flex");
+      inp.value = ""; renderCmdResults("");
+      setTimeout(() => inp.focus(), 40);
+    }
+    function closeCmdPalette() {
+      const m = document.getElementById("cmdModal");
+      m.classList.add("hidden"); m.classList.remove("flex");
+    }
+    function renderCmdResults(q) {
+      const query = q.trim().toLowerCase();
+      const tracks = getAllTracks().filter(t => !query || t.title.toLowerCase().includes(query) || t.artist.toLowerCase().includes(query)).slice(0, 8);
+      window._cmdList = [];
+      let html = "";
+      playlists.filter(p => !query || p.name.toLowerCase().includes(query)).slice(0, 4).forEach(p => {
+        const i = window._cmdList.push(() => openPlaylistVault(p.id)) - 1;
+        html += `<button type="button" onclick="closeCmdPalette();window._cmdList[${i}]()" class="w-full text-left px-3.5 py-2.5 rounded-xl flex items-center justify-between hover:bg-white/10 font-bold text-sm"><span>📂 ${escapeHtml(p.name)}</span><span class="font-mono-tech text-[10px]" style="color: var(--accent-1);">${p.tracks.length} bài</span></button>`;
+      });
+      tracks.forEach(t => {
+        const i = window._cmdList.push(() => playTrackObject(t)) - 1;
+        html += `<button type="button" onclick="closeCmdPalette();window._cmdList[${i}]()" class="w-full text-left px-3.5 py-2.5 rounded-xl flex items-center justify-between hover:bg-white/10"><div class="min-w-0"><div class="font-display font-bold text-sm truncate">${escapeHtml(t.title)}</div><div class="text-xs truncate" style="color: var(--text-muted);">${escapeHtml(t.artist)} • ${escapeHtml(t.plName)}</div></div><span class="font-mono-tech text-xs font-bold" style="color: var(--accent-3);">▶ 60s</span></button>`;
+      });
+      document.getElementById("cmdResults").innerHTML = html || `<div class="p-6 text-center text-xs font-bold" style="color: var(--text-muted);">Không tìm thấy bài hát phù hợp.</div>`;
+    }
+    document.getElementById("cmdInput").addEventListener("input", e => renderCmdResults(e.target.value));
+    document.getElementById("cmdModal").addEventListener("click", e => { if (e.target.id === "cmdModal") closeCmdPalette(); });
+
+    /* Global Keyboard Shortcuts */
+    document.addEventListener("keydown", e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openCmdPalette(); }
+      else if (e.key === "Escape") { closeCmdPalette(); closeImportModal(); closeArtistModal(); }
+      else if (e.code === "Space" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) {
+        e.preventDefault(); togglePlayPause();
+      }
+    });
+
+    /* ========================================================================
+       9. MASTER SYNC & BULLETPROOF BOOTSTRAP
+       ======================================================================== */
+    function syncAllUI() {
+      renderStats();
+      renderHeroNowCard();
+      renderCoverflow();
+      spinMoodRoulette(activeMoodKey);
+      renderHomePlaylists();
+      renderVaultView();
+      renderImportModal();
+      renderLyricsLeftDeck();
+      renderTasteView();
+      updatePlayerChrome();
+    }
+
+    let appBooted = false;
+    function bootApp() {
+      if (appBooted) return;
+      appBooted = true;
+      try {
+        loadVaultStartup();
+        initDynamicOceanScenes();
+        initLiquidCausticsShader();
+        initSoftPearlBokeh();
+        setupDragDropZone(document.getElementById("heroCsvDropzone"));
+        setupDragDropZone(document.getElementById("modalDropzone"));
+        setTheme("sapphire");
+        setLyricsMode("bilingual");
+        switchView("home");
+        document.getElementById("ambientAlbumMesh").style.backgroundImage = `url('${playlists[1].cover}')`;
+        syncAllUI();
+      } catch (err) {
+        console.error("Boot error:", err);
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", bootApp);
+    window.onload = bootApp;
+  </script>
+</body>
+</html>
